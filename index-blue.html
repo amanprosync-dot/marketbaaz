@@ -1,0 +1,2420 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+
+    <!-- =====================================================================
+     MarketBaaz — Paid-traffic landing page
+     Single-file build: HTML + CSS + vanilla JS. No build step.
+     Content source of truth: marketbaaz.com (home, /pricing, /chrome-extension,
+     /about, /contact, /terms, /refund-policy) — reviewed Dec 2026.
+     ===================================================================== -->
+
+    <title>
+      MarketBaaz — Amazon Product Research &amp; Brand Launch Platform
+    </title>
+    <meta
+      name="description"
+      content="Find what to sell on Amazon with estimated sales, revenue, keyword and competitor data across 24 marketplaces. Decode any ASIN, then build and launch your brand with MarketBaaz."
+    />
+    <meta name="robots" content="noindex, follow" />
+    <meta name="theme-color" content="#1F4FE0" />
+
+    <!-- TODO: set to the final landing-page URL before going live -->
+    <link rel="canonical" href="https://marketbaaz.com/" />
+
+    <!-- Open Graph / social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MarketBaaz" />
+    <meta
+      property="og:title"
+      content="Stop Guessing What to Sell on Amazon — MarketBaaz"
+    />
+    <meta
+      property="og:description"
+      content="Research products, decode any ASIN and turn a product into a launch-ready brand. Amazon research and launch platform by Prosync Infotech."
+    />
+    <meta property="og:url" content="https://marketbaaz.com/" />
+    <meta
+      property="og:image"
+      content="https://marketbaaz.com/brand/marketbaaz-og-image.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Stop Guessing What to Sell on Amazon — MarketBaaz"
+    />
+    <meta
+      name="twitter:description"
+      content="Amazon product research, Sales Decoder and AI Brand Machine in one workspace."
+    />
+    <meta
+      name="twitter:image"
+      content="https://marketbaaz.com/brand/marketbaaz-og-image.png"
+    />
+
+    <link rel="preconnect" href="https://marketbaaz.com" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="https://marketbaaz.com/_next/image?url=%2Fmarketing%2Fextension-analyzer.webp&w=1920&q=75"
+      fetchpriority="high"
+    />
+
+    <!-- Structured data: only facts published on marketbaaz.com -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "name": "Prosync Infotech Private Limited",
+            "url": "https://marketbaaz.com/",
+            "logo": "https://marketbaaz.com/brand/marketbaaz-logo-horizontal-primary.png",
+            "founder": { "@type": "Person", "name": "Amar Bedi" },
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "telephone": "+91-8796619259",
+              "contactType": "sales and customer support",
+              "areaServed": "IN",
+              "availableLanguage": ["English"]
+            }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "MarketBaaz",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Web, Google Chrome",
+            "url": "https://marketbaaz.com/",
+            "description": "Amazon research and launch platform: product and keyword research, Sales Decoder ASIN reports, AI Brand Machine and a 90-day launch plan.",
+            "offers": [
+              {
+                "@type": "Offer",
+                "name": "Starter (half-yearly)",
+                "price": "5094",
+                "priceCurrency": "INR",
+                "url": "https://marketbaaz.com/pricing"
+              },
+              {
+                "@type": "Offer",
+                "name": "Pro (half-yearly)",
+                "price": "14994",
+                "priceCurrency": "INR",
+                "url": "https://marketbaaz.com/pricing"
+              },
+              {
+                "@type": "Offer",
+                "name": "Scale (half-yearly)",
+                "price": "24594",
+                "priceCurrency": "INR",
+                "url": "https://marketbaaz.com/pricing"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <!-- =====================================================================
+     ANALYTICS — CONSENT FIRST
+     Google Consent Mode v2 defaults to "denied". The consent banner below
+     updates it. Paste real IDs where marked; nothing fires until you do.
+     ===================================================================== -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("consent", "default", {
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied",
+        analytics_storage: "denied",
+        wait_for_update: 500,
+      });
+    </script>
+
+    <!-- [PLACEHOLDER] Google Tag Manager — replace GTM-XXXXXXX and uncomment.
+     Configure GA4, Google Ads conversion and Meta Pixel tags INSIDE GTM,
+     triggered by the dataLayer events listed in the TRACKING section of the script.
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-XXXXXXX');</script>
+-->
+
+    <!-- [PLACEHOLDER] Direct GA4 (only if NOT using GTM) — replace G-XXXXXXXXXX.
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script> gtag('js', new Date()); gtag('config', 'G-XXXXXXXXXX'); </script>
+-->
+
+    <!-- [PLACEHOLDER] Google Ads (only if NOT using GTM) — replace AW-XXXXXXXXXX.
+<script> gtag('config', 'AW-XXXXXXXXXX'); </script>
+-->
+
+    <!-- [PLACEHOLDER] Meta Pixel (only if NOT using GTM) — replace PIXEL_ID.
+     Load only after consent is granted (see grantConsent() in the script).
+     Meta Conversions API needs a server-side integration (e.g. on the payment
+     webhook) — it CANNOT be implemented from this static page.
+-->
+
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body class="no-js">
+    <!-- [PLACEHOLDER] GTM noscript — replace GTM-XXXXXXX and uncomment.
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-XXXXXXX" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+-->
+
+    <!-- Shared SVG gradients (used by charts) -->
+    <svg
+      width="0"
+      height="0"
+      style="position: absolute"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <defs>
+        <linearGradient id="sg" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stop-color="#1F4FE0" stop-opacity=".25" />
+          <stop offset="1" stop-color="#1F4FE0" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="rg" x1="0" x2="1">
+          <stop offset="0" stop-color="#1F4FE0" />
+          <stop offset="1" stop-color="#14B8D4" />
+        </linearGradient>
+      </defs>
+    </svg>
+
+    <a class="skip" href="#main">Skip to content</a>
+
+    <!-- =====================================================================
+     01 — NAVIGATION
+     ===================================================================== -->
+    <header class="nav" id="nav">
+      <div class="wrap">
+        <a href="#top" class="logo" aria-label="MarketBaaz home">
+          <img
+            src="https://marketbaaz.com/_next/image?url=%2Fbrand%2Fmarketbaaz-logo-horizontal-primary.png&w=640&q=75"
+            alt="MarketBaaz"
+            width="150"
+            height="30"
+          /><span class="logo-txt">MarketBaaz</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#features">Features</a>
+          <a href="#how">How It Works</a>
+          <a href="#demo">Product Demo</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQs</a>
+        </nav>
+        <div class="nav-cta">
+          <a class="nav-login" href="https://marketbaaz.com/sign-in" data-out
+            >Login</a
+          >
+          <a
+            class="btn btn-primary btn-sm"
+            href="https://marketbaaz.com/sign-up"
+            data-out
+            data-cta="nav_get_started"
+            >Get Started</a
+          >
+        </div>
+        <button
+          class="menu-btn"
+          id="menuBtn"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="mobileMenu"
+        >
+          <span></span>
+        </button>
+      </div>
+      <div class="mobile-menu" id="mobileMenu">
+        <a href="#features">Features</a>
+        <a href="#how">How It Works</a>
+        <a href="#demo">Product Demo</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQs</a>
+        <a href="https://marketbaaz.com/sign-in" data-out>Login</a>
+        <a
+          class="btn btn-primary btn-block"
+          href="https://marketbaaz.com/sign-up"
+          data-out
+          data-cta="mobile_menu_get_started"
+          >Get Started</a
+        >
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- =====================================================================
+     02 — HERO
+     ===================================================================== -->
+      <section class="hero" id="top">
+        <div class="grid-bg" aria-hidden="true"></div>
+        <div class="wrap hero-inner">
+          <div class="hero-copy">
+            <span class="hero-badge reveal"
+              ><b>NEW</b> Amazon research &amp; launch platform — 24
+              marketplaces</span
+            >
+            <h1 class="reveal" data-d="1">
+              Stop Guessing
+              <span class="line2"
+                >What to Sell <span class="grad-text">on Amazon.</span></span
+              >
+            </h1>
+            <p class="sub reveal" data-d="2">
+              Research Smarter. Discover Opportunities. Build Your Brand.
+            </p>
+            <p class="desc reveal" data-d="2">
+              Discover product opportunities, analyse estimated sales and
+              competition, uncover valuable keywords and turn your research into
+              a structured brand launch — all with MarketBaaz.
+            </p>
+            <div class="hero-ctas reveal" data-d="3">
+              <a
+                class="btn btn-primary"
+                href="https://marketbaaz.com/sign-up"
+                data-out
+                data-cta="hero_primary"
+                >Start Your Product Research
+                <svg
+                  class="arrow"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 12h14M13 6l6 6-6 6" /></svg
+              ></a>
+              <a class="btn btn-ghost" href="#demo" data-cta="hero_secondary">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M8 5.5v13l11-6.5z" /></svg
+                >See MarketBaaz in Action</a
+              >
+            </div>
+            <div class="hero-note reveal" data-d="4">
+              <span
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M20 6 9 17l-5-5" /></svg
+                >No Amazon seller account needed to start</span
+              >
+              <span
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M20 6 9 17l-5-5" /></svg
+                >Prices shown incl. GST</span
+              >
+              <span
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M20 6 9 17l-5-5" /></svg
+                >Built by Prosync Infotech, India</span
+              >
+            </div>
+            <a
+              class="chrome-link reveal"
+              data-d="4"
+              href="https://chromewebstore.google.com/detail/abknealimmklhcpbjifhpnpafakeeede"
+              target="_blank"
+              rel="noopener"
+              data-chrome="hero"
+            >
+              <span class="chrome-ico"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" fill="#1F4FE0" />
+                  <circle cx="12" cy="12" r="4.2" fill="#fff" />
+                  <circle cx="12" cy="12" r="3" fill="#5B8CFF" /></svg
+              ></span>
+              <span
+                >Add the Chrome Extension<small
+                  >Free to install · MarketBaaz account unlocks the
+                  figures</small
+                ></span
+              >
+            </a>
+          </div>
+
+          <div class="hero-visual reveal" data-d="2">
+            <div class="browser">
+              <div class="browser-bar" aria-hidden="true">
+                <i></i><i></i><i></i
+                ><span class="url">amazon.in/s?k=… · MarketBaaz Analyzer</span>
+              </div>
+              <img
+                class="shot"
+                src="https://marketbaaz.com/_next/image?url=%2Fmarketing%2Fextension-analyzer.webp&w=1920&q=75"
+                alt="Real screenshot: MarketBaaz Analyzer on an Amazon search page showing sales, revenue, rating and reviews for each result"
+                width="1600"
+                height="1000"
+                fetchpriority="high"
+              />
+              <div class="shot-cap">
+                <span>MarketBaaz Analyzer · Amazon search</span
+                ><span class="tag real">Real screenshot</span>
+              </div>
+            </div>
+
+            <!-- Floating cards: ILLUSTRATIVE values, clearly labelled -->
+            <div class="float f2" aria-hidden="true">
+              <div class="k">Est. monthly sales</div>
+              <div class="v"><span data-count="1240">1,240</span> units</div>
+              <div class="bars">
+                <i style="height: 40%; animation-delay: 0.9s"></i
+                ><i style="height: 55%; animation-delay: 1s"></i
+                ><i style="height: 48%; animation-delay: 1.1s"></i
+                ><i style="height: 70%; animation-delay: 1.2s"></i
+                ><i style="height: 64%; animation-delay: 1.3s"></i
+                ><i style="height: 86%; animation-delay: 1.4s"></i
+                ><i style="height: 100%; animation-delay: 1.5s"></i>
+              </div>
+            </div>
+            <div class="float f1" aria-hidden="true">
+              <div class="k">Est. monthly revenue</div>
+              <div class="v">₹<span data-count="806000">8,06,000</span></div>
+              <svg
+                class="spark"
+                viewBox="0 0 150 40"
+                preserveAspectRatio="none"
+              >
+                <path
+                  class="a"
+                  d="M0 34 L20 30 L40 32 L60 22 L80 25 L100 15 L120 17 L150 5 L150 40 L0 40Z"
+                />
+                <path
+                  class="l"
+                  d="M0 34 L20 30 L40 32 L60 22 L80 25 L100 15 L120 17 L150 5"
+                />
+              </svg>
+            </div>
+            <div class="float f3" aria-hidden="true">
+              <div class="ring">
+                <svg viewBox="0 0 58 58">
+                  <circle class="bg" cx="29" cy="29" r="25" />
+                  <circle class="fg" cx="29" cy="29" r="25" /></svg
+                ><b>72</b>
+              </div>
+              <div>
+                <div class="k">Opportunity score</div>
+                <div class="v" style="font-size: 15px">Private label</div>
+                <div class="k" style="margin-top: 2px">
+                  Keyword vol. ~18.4K/mo
+                </div>
+              </div>
+            </div>
+            <div class="float f4" aria-hidden="true">
+              <span class="tag illus">Illustrative example data</span>
+            </div>
+            <p class="illus-note">
+              Screenshot is real. Floating cards show illustrative example
+              figures, not live data. All sales and revenue figures in
+              MarketBaaz are estimates.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+     03 — CREDIBILITY STRIP (figures from marketbaaz.com)
+     ===================================================================== -->
+      <section class="strip" aria-label="MarketBaaz at a glance">
+        <div class="wrap">
+          <div class="strip-grid reveal">
+            <div class="stat">
+              <div class="n"><span data-count="24">24</span></div>
+              <div class="t">Amazon marketplaces</div>
+              <div class="s">From the US and India to Japan and the UAE</div>
+            </div>
+            <div class="stat">
+              <div class="n"><span data-count="10">10</span></div>
+              <div class="t">Reports from one ASIN</div>
+              <div class="s">Graded by the Sales Decoder</div>
+            </div>
+            <div class="stat">
+              <div class="n"><span data-count="15">15</span></div>
+              <div class="t">Documents per build</div>
+              <div class="s">From one Brand Machine run</div>
+            </div>
+            <div class="stat">
+              <div class="n">
+                <span data-count="90">90</span><small>days</small>
+              </div>
+              <div class="t">Structured launch plan</div>
+              <div class="s">Daily tasks, habits and a diary</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+     04 — PAIN POINTS
+     ===================================================================== -->
+      <section
+        class="section"
+        style="padding-top: clamp(32px, 5vw, 64px)"
+        aria-labelledby="pain-h"
+      >
+        <div class="wrap">
+          <div class="center">
+            <span class="eyebrow reveal">The real risk</span>
+            <h2 class="h2 reveal" id="pain-h" data-d="1">
+              The Most Expensive Mistake in E-Commerce Is Choosing the
+              <span class="grad-text">Wrong Product.</span>
+            </h2>
+            <p class="lead reveal" data-d="2">
+              Most first launches don't struggle because the seller didn't work
+              hard. They struggle because the product was picked on a hunch —
+              and the inventory was already paid for.
+            </p>
+          </div>
+          <div class="pain-grid">
+            <article class="pain reveal">
+              <span class="ico"
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01" /></svg
+              ></span>
+              <h3>Picking products on assumptions</h3>
+              <p>
+                "It looks popular" isn't a demand number. Without data, you
+                can't tell a real opportunity from a crowded shelf.
+              </p>
+              <div class="fix">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 12h14M13 6l6 6-6 6" /></svg
+                >See estimated monthly sales and revenue under every Amazon
+                result.
+              </div>
+            </article>
+            <article class="pain reveal" data-d="1">
+              <span class="ico"
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="3" y="7" width="18" height="13" rx="2" />
+                  <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg
+              ></span>
+              <h3>Paying for inventory before validating demand</h3>
+              <p>
+                Stock is the biggest cheque most new sellers write. Writing it
+                before checking demand is where money gets stuck.
+              </p>
+              <div class="fix">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 12h14M13 6l6 6-6 6" /></svg
+                >Run a Sales Decoder report — including inventory risk — before
+                you order.
+              </div>
+            </article>
+            <article class="pain reveal" data-d="2">
+              <span class="ico"
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path
+                    d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"
+                  /></svg
+              ></span>
+              <h3>Discovering the competition after launch</h3>
+              <p>
+                Strong brands and entrenched sellers are easy to miss when
+                you're only looking at the top listing.
+              </p>
+              <div class="fix">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 12h14M13 6l6 6-6 6" /></svg
+                >Brand, seller and category insights show who you'd be up
+                against.
+              </div>
+            </article>
+            <article class="pain reveal">
+              <span class="ico"
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M12 6v6l4 2" /></svg
+              ></span>
+              <h3>Hours lost to manual research</h3>
+              <p>
+                Copying listings into spreadsheets, checking ranks one by one,
+                guessing at keywords — it eats the time you need for building.
+              </p>
+              <div class="fix">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 12h14M13 6l6 6-6 6" /></svg
+                >Page totals, filters, Top Picks and CSV export — inside Amazon
+                itself.
+              </div>
+            </article>
+            <article class="pain reveal" data-d="1">
+              <span class="ico"
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"
+                  /></svg
+              ></span>
+              <h3>Not knowing what's left after fees</h3>
+              <p>
+                A good selling price can still leave very little once referral
+                fees, fulfilment and ads are counted.
+              </p>
+              <div class="fix">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 12h14M13 6l6 6-6 6" /></svg
+                >Profit-after-fees and FBA/FBM reports for any ASIN.
+              </div>
+            </article>
+            <article class="pain reveal" data-d="2">
+              <span class="ico"
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M3 12h4l3 8 4-16 3 8h4" /></svg
+              ></span>
+              <h3>Stuck between "found it" and "launched it"</h3>
+              <p>
+                Name, logo, listing copy, suppliers, ads — the gap after product
+                research is where many good ideas stall.
+              </p>
+              <div class="fix">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 12h14M13 6l6 6-6 6" /></svg
+                >Brand Machine builds the kit; Personal Mastery gives you the
+                90-day plan.
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+     05 — BEFORE / AFTER
+     ===================================================================== -->
+      <section class="section" style="padding-top: 0" aria-labelledby="ba-h">
+        <div class="wrap">
+          <div class="center">
+            <span class="eyebrow reveal">Before &amp; after</span>
+            <h2 class="h2 reveal" id="ba-h" data-d="1">
+              Same goal. A very different workflow.
+            </h2>
+          </div>
+          <div class="ba reveal" id="ba" data-view="with">
+            <div
+              class="ba-toggle"
+              role="tablist"
+              aria-label="Compare workflows"
+            >
+              <button role="tab" aria-selected="false" data-view="without">
+                Without MarketBaaz
+              </button>
+              <button role="tab" aria-selected="true" data-view="with">
+                With MarketBaaz
+              </button>
+            </div>
+            <div class="ba-head" aria-hidden="true">
+              <div class="w">Without MarketBaaz</div>
+              <div></div>
+              <div class="m">With MarketBaaz</div>
+            </div>
+            <!-- rows built from a shared list so both sides always match -->
+            <div id="baRows"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+     06 — INTERACTIVE PRODUCT DEMO
+     ===================================================================== -->
+      <section class="section demo" id="demo" aria-labelledby="demo-h">
+        <div class="wrap">
+          <div class="center">
+            <span class="eyebrow reveal">Product demo</span>
+            <h2 class="h2 reveal" id="demo-h" data-d="1">
+              See What Other Sellers Can't See
+              <span class="grad-text">at a Glance.</span>
+            </h2>
+            <p class="lead reveal" data-d="2">
+              Pick a module. Screenshots marked "Real screenshot" come from the
+              MarketBaaz product; anything marked "Illustrative" is a
+              demonstration, not live software.
+            </p>
+          </div>
+          <div
+            class="tabs reveal"
+            role="tablist"
+            aria-label="MarketBaaz modules"
+            id="demoTabs"
+          ></div>
+          <div
+            class="demo-panel"
+            id="demoPanel"
+            role="tabpanel"
+            aria-live="polite"
+          ></div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+     07 — FEATURE BENTO GRID
+     ===================================================================== -->
+      <section class="section" id="features" aria-labelledby="feat-h">
+        <div class="wrap">
+          <div class="center">
+            <span class="eyebrow reveal">Features</span>
+            <h2 class="h2 reveal" id="feat-h" data-d="1">
+              Everything between
+              <span class="grad-text">"what should I sell?"</span> and "we're
+              live."
+            </h2>
+            <p class="lead reveal" data-d="2">
+              One workspace for research, decisions and launch prep — so you're
+              not stitching together five tools and three spreadsheets.
+            </p>
+          </div>
+
+          <div class="bento">
+            <!-- Product Intelligence (large) -->
+            <article class="b b-1 reveal">
+              <div class="top">
+                <span class="ico"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M3 3v18h18" />
+                    <path d="m7 15 4-4 3 3 5-6" /></svg></span
+                ><span class="tag all">All plans</span>
+              </div>
+              <h3>Product Intelligence</h3>
+              <p>
+                Know which products actually move before you commit. See
+                estimated demand, monthly sales, revenue, price, reviews and
+                rank — each figure with a confidence level.
+              </p>
+              <div class="vis">
+                <div class="shot-wrap">
+                  <img
+                    loading="lazy"
+                    decoding="async"
+                    src="https://marketbaaz.com/_next/image?url=%2Fmarketing%2Fextension-summary.webp&w=1200&q=75"
+                    alt="Real screenshot: MarketBaaz page summary above Amazon results showing keyword and sales and revenue totals"
+                    width="1200"
+                    height="750"
+                  />
+                </div>
+              </div>
+            </article>
+            <!-- Keyword Intelligence -->
+            <article class="b b-2 reveal" data-d="1">
+              <div class="top">
+                <span class="ico"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <circle cx="11" cy="11" r="8" />
+                    <path d="m21 21-4.3-4.3" /></svg></span
+                ><span class="tag pro">From Pro</span>
+              </div>
+              <h3>Keyword Intelligence</h3>
+              <p>
+                Find the words buyers really type. Search volumes, trends and
+                ranking difficulty, opened on the keyword you're already
+                searching.
+              </p>
+              <div class="vis kw" aria-label="Illustrative keyword data">
+                <div>
+                  <span>steel water bottle 1l</span><span>vol ●●●●○</span
+                  ><span class="meter"><i style="width: 78%"></i></span>
+                </div>
+                <div>
+                  <span>insulated bottle for gym</span><span>vol ●●●○○</span
+                  ><span class="meter"><i style="width: 56%"></i></span>
+                </div>
+                <div>
+                  <span>leakproof kids bottle</span><span>vol ●●○○○</span
+                  ><span class="meter"><i style="width: 34%"></i></span>
+                </div>
+                <span class="tag illus" style="justify-self: start"
+                  >Illustrative</span
+                >
+              </div>
+            </article>
+            <!-- Competitor Intelligence -->
+            <article class="b b-3 dark reveal" data-d="2">
+              <div class="top">
+                <span class="ico"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87" /></svg></span
+                ><span class="tag pro">From Pro</span>
+              </div>
+              <h3>Competitor Intelligence</h3>
+              <p>
+                Understand who you're up against before you enter: competing
+                listings, brands and sellers, with category-level context.
+              </p>
+              <div class="vis chips">
+                <span>Brand insights</span><span>Seller insights</span
+                ><span>Category insights</span><span>FBA / FBM mix</span
+                ><span>Competitor gaps</span>
+              </div>
+            </article>
+            <!-- Sales Decoder -->
+            <article class="b b-4 brandy reveal">
+              <div class="top">
+                <span class="ico"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="3" y="3" width="18" height="18" rx="3" />
+                    <path d="M8 15v-3M12 15V9M16 15v-5" /></svg></span
+                ><span class="tag">All plans</span>
+              </div>
+              <h3>Sales Decoder</h3>
+              <p>
+                Paste one ASIN. Get a score out of 100, ten graded reports and a
+                week-by-week plan.
+              </p>
+            </article>
+            <!-- Opportunity Discovery -->
+            <article class="b b-5 reveal" data-d="1">
+              <div class="top">
+                <span class="ico"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <circle cx="12" cy="12" r="10" />
+                    <circle cx="12" cy="12" r="6" />
+                    <circle cx="12" cy="12" r="2" /></svg
+                ></span>
+              </div>
+              <h3>Opportunity Discovery</h3>
+              <p>
+                Two lenses, two scores: one for reselling, one for private label
+                — so you judge an idea by the model you'll actually run.
+              </p>
+            </article>
+            <!-- Brand Machine -->
+            <article class="b b-6 reveal" data-d="2">
+              <div class="top">
+                <span class="ico"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="m12 3 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"
+                    /></svg></span
+                ><span class="tag all">All plans</span>
+              </div>
+              <h3>Brand Machine</h3>
+              <p>
+                Turn a product into a brand: name, story, positioning, logo,
+                listing copy and more — bundled in one ZIP. Depth varies by
+                plan.
+              </p>
+            </article>
+            <!-- Supplier Discovery -->
+            <article class="b b-7 reveal">
+              <div class="top">
+                <span class="ico"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"
+                    /></svg></span
+                ><span class="tag pro">From Pro</span>
+              </div>
+              <h3>Supplier Discovery</h3>
+              <p>
+                Go from product to sourcing faster: supplier finding,
+                manufacturer contacts, shortlists and outreach scripts.
+              </p>
+            </article>
+            <!-- Personal Mastery -->
+            <article class="b b-8 dark reveal" data-d="1">
+              <div class="top">
+                <span class="ico"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="3" y="4" width="18" height="18" rx="2" />
+                    <path d="M16 2v4M8 2v4M3 10h18" /></svg></span
+                ><span class="tag all">All plans</span>
+              </div>
+              <h3>Personal Mastery</h3>
+              <p>
+                Know exactly what to do today. A 90-day daily plan with tasks,
+                habits and a diary.
+              </p>
+              <div class="vis day-grid" aria-hidden="true" id="dayGrid"></div>
+            </article>
+            <!-- Chrome Extension -->
+            <article class="b b-9 reveal" data-d="2">
+              <div class="top">
+                <span class="ico"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <circle cx="12" cy="12" r="10" />
+                    <circle cx="12" cy="12" r="4" />
+                    <path
+                      d="M21.17 8H12M3.95 6.06 8.54 14M10.88 21.94 15.46 14"
+                    /></svg></span
+                ><span class="tag all">Free install</span>
+              </div>
+              <h3>Chrome Extension</h3>
+              <p>
+                Research where you already browse. Product intelligence appears
+                right inside Amazon search results.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+     08 — HOW IT WORKS
+     ===================================================================== -->
+      <section
+        class="section"
+        id="how"
+        style="padding-top: 0"
+        aria-labelledby="how-h"
+      >
+        <div class="wrap">
+          <div class="center">
+            <span class="eyebrow reveal">How it works</span>
+            <h2 class="h2 reveal" id="how-h" data-d="1">
+              From Product Idea to <span class="grad-text">Brand Launch.</span>
+            </h2>
+            <p class="lead reveal" data-d="2">
+              Five stages, one workspace. Start at step one, or jump in wherever
+              you are.
+            </p>
+          </div>
+          <ol class="steps" id="steps">
+            <li class="steps-line" aria-hidden="true"><i></i></li>
+            <li class="step">
+              <span class="dot"
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.3-4.3" /></svg
+              ></span>
+              <div class="no">STEP 01</div>
+              <h3>Find</h3>
+              <p>Discover products and explore demand right on Amazon.</p>
+              <span class="tool">Chrome Extension</span>
+            </li>
+            <li class="step">
+              <span class="dot"
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="3" y="3" width="18" height="18" rx="3" />
+                  <path d="M8 15v-3M12 15V9M16 15v-5" /></svg
+              ></span>
+              <div class="no">STEP 02</div>
+              <h3>Decode</h3>
+              <p>Analyse a single product in depth from its ASIN.</p>
+              <span class="tool">Sales Decoder</span>
+            </li>
+            <li class="step">
+              <span class="dot"
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M3 3v18h18" />
+                  <path d="m7 15 4-4 3 3 5-6" /></svg
+              ></span>
+              <div class="no">STEP 03</div>
+              <h3>Research</h3>
+              <p>
+                Understand the wider market: keywords, brands, sellers,
+                categories.
+              </p>
+              <span class="tool">Insights</span>
+            </li>
+            <li class="step">
+              <span class="dot"
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="m12 3 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"
+                  /></svg
+              ></span>
+              <div class="no">STEP 04</div>
+              <h3>Build</h3>
+              <p>Create brand assets and prepare your launch strategy.</p>
+              <span class="tool">Brand Machine</span>
+            </li>
+            <li class="step">
+              <span class="dot"
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09zM12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"
+                  /></svg
+              ></span>
+              <div class="no">STEP 05</div>
+              <h3>Launch</h3>
+              <p>Follow a structured 90-day action plan, day by day.</p>
+              <span class="tool">Personal Mastery</span>
+            </li>
+          </ol>
+          <div class="center reveal" style="margin-top: 28px">
+            <a
+              class="btn btn-primary"
+              href="https://marketbaaz.com/sign-up"
+              data-out
+              data-cta="how_cta"
+              >Start Your Product Research
+              <svg
+                class="arrow"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14M13 6l6 6-6 6" /></svg
+            ></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+     09 — CHROME EXTENSION SHOWCASE (dark)
+     ===================================================================== -->
+      <section class="section dark-sec" id="extension" aria-labelledby="ext-h">
+        <div class="wrap">
+          <div class="center">
+            <span class="eyebrow reveal">Chrome Extension</span>
+            <h2 class="h2 reveal" id="ext-h" data-d="1">
+              Your Amazon Search. Now With
+              <span class="grad-text">Product Intelligence.</span>
+            </h2>
+            <p class="lead reveal" data-d="2">
+              Keep browsing Amazon the way you already do. MarketBaaz adds the
+              numbers under every result — no setup, and no Amazon seller
+              account needed.
+            </p>
+          </div>
+          <div class="ext-grid">
+            <div class="reveal">
+              <ul class="ext-list">
+                <li>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 6 9 17l-5-5" /></svg
+                  >Estimated monthly sales, with a confidence level
+                </li>
+                <li>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 6 9 17l-5-5" /></svg
+                  >Estimated monthly revenue
+                </li>
+                <li>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 6 9 17l-5-5" /></svg
+                  >Best Sellers Rank for each product
+                </li>
+                <li>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 6 9 17l-5-5" /></svg
+                  >Brand, seller and FBA / FBM fulfilment
+                </li>
+                <li>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 6 9 17l-5-5" /></svg
+                  >Opportunity score out of 100 + Top Picks
+                </li>
+                <li>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 6 9 17l-5-5" /></svg
+                  >Keyword volumes, trends and difficulty
+                </li>
+                <li>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 6 9 17l-5-5" /></svg
+                  >Page summary: totals, averages, filters
+                </li>
+                <li>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 6 9 17l-5-5" /></svg
+                  >One-click Sales Decoder + CSV export
+                </li>
+              </ul>
+              <div class="ext-note">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M12 16v-4M12 8h.01" /></svg
+                ><span
+                  ><b style="color: #fff"
+                    >Free to install — not free to use in full.</b
+                  >
+                  You need a MarketBaaz account to see the figures, and some
+                  features (such as keyword research) are included from the Pro
+                  plan.</span
+                >
+              </div>
+              <div class="ext-ctas">
+                <a
+                  class="btn btn-light"
+                  href="https://chromewebstore.google.com/detail/abknealimmklhcpbjifhpnpafakeeede"
+                  target="_blank"
+                  rel="noopener"
+                  data-chrome="extension_section"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" fill="#1F4FE0" />
+                    <circle cx="12" cy="12" r="4.2" fill="#fff" />
+                    <circle cx="12" cy="12" r="3" fill="#5B8CFF" /></svg
+                  >Add to Chrome</a
+                >
+                <a
+                  class="btn btn-outline-light"
+                  href="https://marketbaaz.com/sign-up"
+                  data-out
+                  data-cta="extension_signup"
+                  >Create your account</a
+                >
+              </div>
+            </div>
+            <div class="ext-shots reveal" data-d="1">
+              <div class="browser">
+                <div class="browser-bar" aria-hidden="true">
+                  <i></i><i></i><i></i
+                  ><span class="url">MarketBaaz · keyword research</span>
+                </div>
+                <img
+                  class="shot"
+                  loading="lazy"
+                  decoding="async"
+                  src="https://marketbaaz.com/_next/image?url=%2Fmarketing%2Fextension-keywords.webp&w=1920&q=75"
+                  alt="Real screenshot: MarketBaaz keyword research panel showing search volumes, trend and ranking difficulty"
+                  width="1600"
+                  height="1000"
+                />
+                <div class="shot-cap">
+                  <span>Keyword research</span
+                  ><span class="tag real">Real screenshot</span>
+                </div>
+              </div>
+              <div class="ext-card">
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  src="https://marketbaaz.com/_next/image?url=%2Fmarketing%2Fextension-card.webp&w=1200&q=75"
+                  alt="Real screenshot: MarketBaaz card under an Amazon result with price, opportunity score, sales, revenue, brand and seller"
+                  width="800"
+                  height="600"
+                />
+                <span>Under every result · real screenshot</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="markets reveal">
+            <h3>
+              Works on all 24 Amazon marketplaces
+              <small
+                >English pages are read most reliably; other languages are
+                best-effort.</small
+              >
+            </h3>
+            <div class="region">
+              <b>North America</b>
+              <div class="chips">
+                <span>United States</span><span>Canada</span><span>Mexico</span
+                ><span>Brazil</span>
+              </div>
+            </div>
+            <div class="region">
+              <b>Europe</b>
+              <div class="chips">
+                <span>UK</span><span>Germany</span><span>France</span
+                ><span>Italy</span><span>Spain</span><span>Netherlands</span
+                ><span>Sweden</span><span>Poland</span><span>Belgium</span
+                ><span>Ireland</span><span>Austria</span><span>Turkey</span>
+              </div>
+            </div>
+            <div class="region">
+              <b>Middle East &amp; Africa</b>
+              <div class="chips">
+                <span>UAE</span><span>Saudi Arabia</span><span>Egypt</span
+                ><span>South Africa</span>
+              </div>
+            </div>
+            <div class="region">
+              <b>Asia-Pacific</b>
+              <div class="chips">
+                <span>India</span><span>Japan</span><span>Singapore</span
+                ><span>Australia</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+     10 — SALES DECODER
+     ===================================================================== -->
+      <section class="section" id="decoder" aria-labelledby="dec-h">
+        <div class="wrap">
+          <div class="center">
+            <span class="eyebrow reveal">Sales Decoder</span>
+            <h2 class="h2 reveal" id="dec-h" data-d="1">
+              One ASIN. A Deeper Understanding of
+              <span class="grad-text">the Product.</span>
+            </h2>
+            <p class="lead reveal" data-d="2">
+              Paste any Amazon product's ASIN and get a score out of 100, ten
+              graded reports and a day-by-day plan for the week. Tap a report to
+              see what it covers.
+            </p>
+          </div>
+          <div class="dec-grid">
+            <div class="reports" id="reports"></div>
+            <aside class="dec-side reveal" data-d="1">
+              <div class="score-card">
+                <div class="ring" aria-hidden="true">
+                  <svg viewBox="0 0 58 58">
+                    <circle class="bg" cx="29" cy="29" r="25" />
+                    <circle class="fg" cx="29" cy="29" r="25" /></svg
+                  ><b>72</b>
+                </div>
+                <div>
+                  <h3>Overall score / 100</h3>
+                  <p>
+                    A research signal that summarises the ten reports.
+                    Illustrative value shown.
+                  </p>
+                </div>
+              </div>
+              <div class="browser">
+                <div class="browser-bar" aria-hidden="true">
+                  <i></i><i></i><i></i
+                  ><span class="url">MarketBaaz · Sales Decoder</span>
+                </div>
+                <img
+                  class="shot"
+                  loading="lazy"
+                  decoding="async"
+                  src="https://marketbaaz.com/_next/image?url=%2Fmarketing%2Fapp-decoder.webp&w=1200&q=75"
+                  alt="Real screenshot: Sales Decoder report for an example product showing a score out of 100, demand, competition and graded reports"
+                  width="1200"
+                  height="750"
+                />
+                <div class="shot-cap">
+                  <span>Sales Decoder report (example product)</span
+                  ><span class="tag real">Real screenshot</span>
+                </div>
+              </div>
+              <p class="dec-disc">
+                <b>Scores are research aids, not predictions.</b> A high score
+                doesn't guarantee sales or profit, and a low one doesn't rule a
+                product out. Use the reports to ask better questions before you
+                invest.
+              </p>
+              <a
+                class="btn btn-primary btn-block"
+                href="https://marketbaaz.com/sign-up"
+                data-out
+                data-cta="decoder_cta"
+                >Decode Your First ASIN
+                <svg
+                  class="arrow"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 12h14M13 6l6 6-6 6" /></svg
+              ></a>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+     11 — AI BRAND MACHINE (dark, distinct)
+     ===================================================================== -->
+      <section
+        class="section dark-sec bm"
+        id="brand-machine"
+        aria-labelledby="bm-h"
+      >
+        <div class="wrap">
+          <div class="center">
+            <span class="eyebrow reveal">AI Brand Machine</span>
+            <h2 class="h2 reveal" id="bm-h" data-d="1">
+              Found a Product? Now Build
+              <span class="grad-text">the Brand Around It.</span>
+            </h2>
+            <p class="lead reveal" data-d="2">
+              The Brand Machine takes a researched product and produces a
+              launch-ready brand kit — up to 15 documents from a single build,
+              downloadable as one ZIP.
+            </p>
+          </div>
+
+          <div class="bm-flow">
+            <div class="idea reveal">
+              <div class="k">Input · your product idea</div>
+              <div class="prod">
+                <span class="ph"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"
+                    />
+                    <path d="m3.3 7 8.7 5 8.7-5M12 22V12" /></svg
+                ></span>
+                <div>
+                  <b>Insulated steel bottle</b
+                  ><small>Example product · illustrative</small>
+                </div>
+              </div>
+              <ul>
+                <li><span>Decoder score</span><span>72 / 100</span></li>
+                <li><span>Model</span><span>Private label</span></li>
+                <li><span>Target market</span><span>Amazon.in</span></li>
+              </ul>
+            </div>
+            <div class="arrow-flow reveal" data-d="1" aria-hidden="true">
+              <span class="pill"
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M5 12h14M13 6l6 6-6 6" /></svg
+              ></span>
+              <small>Brand Machine</small>
+            </div>
+            <div class="kit reveal" data-d="2" id="kit">
+              <div class="kit-head">
+                <b>Your brand kit</b
+                ><span class="tag all">Download as ZIP</span>
+              </div>
+              <ul class="kit-items" id="kitItems"></ul>
+              <div class="shot-wrap">
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  src="https://marketbaaz.com/_next/image?url=%2Fmarketing%2Fapp-kit.webp&w=1200&q=75"
+                  alt="Real screenshot: Brand Machine showing build versions, the generated logo and the ZIP documents"
+                  width="1200"
+                  height="675"
+                />
+              </div>
+              <p class="cap">
+                Real screenshot · Brand Machine. Plan tags show where a
+                capability is included; Advanced and Artist modes are from Pro.
+              </p>
+            </div>
+          </div>
+
+          <div class="bm-foot reveal">
+            <p>
+              AI-generated output should be reviewed before use. Check trademark
+              availability for any brand name before you register or launch it.
+            </p>
+            <a class="btn btn-light" href="#pricing" data-cta="bm_to_pricing"
+              >Compare plans
+              <svg
+                class="arrow"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14M13 6l6 6-6 6" /></svg
+            ></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+     12 — WHO SHOULD USE MARKETBAAZ
+     ===================================================================== -->
+
+      <!-- =====================================================================
+     NEW — MARKETPLACE COVERAGE + ESTIMATE METHODOLOGY (from content bible §03)
+     ===================================================================== -->
+      <section class="section" id="marketplaces" aria-labelledby="mkt-h">
+        <div class="wrap">
+          <div class="center">
+            <span class="eyebrow reveal">Marketplace coverage</span>
+            <h2 class="h2 reveal" id="mkt-h" data-d="1">
+              24 Amazon storefronts,
+              <span class="grad-text">one research workspace.</span>
+            </h2>
+            <p class="lead reveal" data-d="2">
+              The Chrome extension lists 24 Amazon storefronts. Coverage refers
+              to extension storefronts &mdash; feature availability can vary by
+              module and market.
+            </p>
+          </div>
+          <div class="mk-grid">
+            <div class="mk-card reveal"><h3>Americas <small>4</small></h3><ul><li>United States <i>amazon.com</i></li><li>Canada <i>.ca</i></li><li>Mexico <i>.com.mx</i></li><li>Brazil <i>.com.br</i></li></ul></div>
+            <div class="mk-card reveal" data-d="1"><h3>Europe <small>12</small></h3><ul><li>United Kingdom <i>.co.uk</i></li><li>Germany <i>.de</i></li><li>France <i>.fr</i></li><li>Italy <i>.it</i></li><li>Spain <i>.es</i></li><li>Netherlands <i>.nl</i></li><li>Sweden <i>.se</i></li><li>Poland <i>.pl</i></li><li>Belgium <i>.com.be</i></li><li>Ireland <i>.ie</i></li><li>Austria <i>.at</i></li><li>Turkey <i>.com.tr</i></li></ul></div>
+            <div class="mk-card reveal" data-d="2"><h3>Middle East &amp; Africa <small>4</small></h3><ul><li>UAE <i>.ae</i></li><li>Saudi Arabia <i>.sa</i></li><li>Egypt <i>.eg</i></li><li>South Africa <i>.co.za</i></li></ul></div>
+            <div class="mk-card reveal" data-d="3"><h3>Asia-Pacific <small>4</small></h3><ul><li>Japan <i>.co.jp</i></li><li>India <i>.in</i></li><li>Singapore <i>.sg</i></li><li>Australia <i>.com.au</i></li></ul></div>
+          </div>
+          <div class="note-box reveal">
+            <h3>How the estimates work</h3>
+            <p>
+              MarketBaaz combines public Amazon listing signals &mdash; such as
+              rank, price, reviews and purchase badges &mdash; with
+              category-level sales modelling. Estimates are
+              <b>not actual competitor sales records</b>, so a confidence
+              indicator is shown to help you tell stronger estimates from weaker
+              ones. English-language pages are read most reliably; other
+              languages are best effort.
+            </p>
+          </div>
+        </div>
+      </section>
+
+
+      <section class="section" aria-labelledby="aud-h">
+        <div class="wrap">
+          <div class="center">
+            <span class="eyebrow reveal">Who it's for</span>
+            <h2 class="h2 reveal" id="aud-h" data-d="1">
+              Built for people who sell —
+              <span class="grad-text">or want to.</span>
+            </h2>
+          </div>
+          <div class="aud-grid" id="audGrid"></div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+     13 — TOOL COMPARISON (manual vs MarketBaaz workflow)
+     Competitor price comparisons intentionally omitted: they must be
+     verified against each competitor's current official pricing first.
+     ===================================================================== -->
+      <section class="section" style="padding-top: 0" aria-labelledby="cmp-h">
+        <div class="wrap">
+          <div class="center">
+            <span class="eyebrow reveal">Comparison</span>
+            <h2 class="h2 reveal" id="cmp-h" data-d="1">
+              Research, Analyse and Build —
+              <span class="grad-text"
+                >Without Switching Between Multiple Tools.</span
+              >
+            </h2>
+          </div>
+          <div class="cmp-wrap reveal">
+            <p class="scroll-hint">Swipe sideways to see the full table →</p>
+            <div
+              class="cmp-scroll"
+              tabindex="0"
+              role="region"
+              aria-label="Manual research vs MarketBaaz comparison table"
+            >
+              <table class="cmp">
+                <thead>
+                  <tr>
+                    <th scope="col">Task</th>
+                    <th scope="col">Manual research</th>
+                    <th scope="col" class="mb">With MarketBaaz</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Finding products</th>
+                    <td class="man">
+                      Scroll Amazon, open listings one by one, note ranks by
+                      hand
+                    </td>
+                    <td class="mb">
+                      Estimated sales, revenue, rank and seller under every
+                      result, with Top Picks
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Estimating demand</th>
+                    <td class="man">
+                      Guess from reviews and "bought in past month" badges
+                    </td>
+                    <td class="mb">
+                      Category sales model with a confidence level on every
+                      figure
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Keyword research</th>
+                    <td class="man">
+                      Autocomplete guesses or a separate keyword tool
+                    </td>
+                    <td class="mb">
+                      Volumes, trends and difficulty in the same tab
+                      <span class="tag pro">Pro</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Competitor view</th>
+                    <td class="man">Visit storefronts and listings manually</td>
+                    <td class="mb">
+                      Brand, seller and category insights
+                      <span class="tag pro">Pro</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Single-product deep dive</th>
+                    <td class="man">
+                      Build your own fee, risk and listing checklist
+                    </td>
+                    <td class="mb">
+                      Sales Decoder: ten graded reports from one ASIN
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Sourcing</th>
+                    <td class="man">
+                      Search directories and message suppliers cold
+                    </td>
+                    <td class="mb">
+                      Supplier finding, contacts, shortlists and outreach
+                      scripts <span class="tag pro">Pro</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Brand assets</th>
+                    <td class="man">
+                      Brief a designer, a copywriter and an ads consultant
+                      separately
+                    </td>
+                    <td class="mb">
+                      Brand Machine: name, logo, story, listing copy, PPC
+                      starter plan
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Launch plan</th>
+                    <td class="man">Assemble your own checklist</td>
+                    <td class="mb">
+                      90-day daily plan with tasks, habits and a diary
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="cmp-note">
+              MarketBaaz speeds up research and preparation; it doesn't replace
+              your judgement. All sales and revenue figures are estimates.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+     14 — PRICING (from marketbaaz.com/pricing)
+     ===================================================================== -->
+      <section class="section pricing" id="pricing" aria-labelledby="price-h">
+        <div class="wrap">
+          <div class="center">
+            <span class="eyebrow reveal">Pricing</span>
+            <h2 class="h2 reveal" id="price-h" data-d="1">
+              Simple plans. <span class="grad-text">GST included.</span>
+            </h2>
+            <p class="lead reveal" data-d="2">
+              Every price below includes GST. Pick a plan for the stage you're
+              at — you can move up as your research grows.
+            </p>
+            <div
+              class="bill-toggle reveal"
+              data-d="2"
+              role="group"
+              aria-label="Billing period"
+            >
+              <button type="button" aria-pressed="true" data-bill="half">
+                Half-yearly <span class="save">Save up to 18%</span>
+              </button>
+              <button type="button" aria-pressed="false" data-bill="month">
+                Monthly
+              </button>
+            </div>
+          </div>
+          <div class="plans" id="plans"></div>
+          <div class="price-trust reveal">
+            <span
+              ><svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="3" y="11" width="18" height="11" rx="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg
+              >Secure checkout on marketbaaz.com</span
+            >
+            <span
+              ><svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
+                <path d="M21 3v5h-5" /></svg
+              >Recurring subscription — cancel any time</span
+            >
+            <span
+              ><svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+                />
+                <path d="M14 2v6h6" /></svg
+              ><a
+                href="https://marketbaaz.com/refund-policy"
+                target="_blank"
+                rel="noopener"
+                >Refund policy</a
+              >&nbsp;·&nbsp;<a
+                href="https://marketbaaz.com/terms"
+                target="_blank"
+                rel="noopener"
+                >Terms</a
+              ></span
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+     15 — TESTIMONIALS (excerpts from marketbaaz.com — not invented)
+     TODO: paste each review's full text from marketbaaz.com if preferred.
+     ===================================================================== -->
+      <section
+        class="section"
+        style="padding-top: clamp(48px, 6vw, 80px)"
+        aria-labelledby="tst-h"
+      >
+        <div class="wrap">
+          <div class="center">
+            <span class="eyebrow reveal">From MarketBaaz users</span>
+            <h2 class="h2 reveal" id="tst-h" data-d="1">What sellers say</h2>
+          </div>
+          <div class="tst-track" id="tstTrack">
+            <figure class="tst reveal">
+              <svg
+                class="qm"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  d="M9.6 6C6.5 7.3 4.5 10 4.5 13.4V18h6v-6h-3c0-2 1-3.6 3-4.6zM19.1 6c-3.1 1.3-5.1 4-5.1 7.4V18h6v-6h-3c0-2 1-3.6 3-4.6z"
+                />
+              </svg>
+              <blockquote>
+                "Market Baaz has genuinely made my life much easier!"
+              </blockquote>
+              <p class="ctx">
+                Says research that used to take hours now takes minutes. Used
+                MarketBaaz for product research, a landing page and a brand
+                story.
+              </p>
+              <figcaption class="who">
+                <span class="av" aria-hidden="true">TR</span
+                ><span
+                  ><b>Tejass Ranadive</b><small>MarketBaaz user</small></span
+                >
+              </figcaption>
+            </figure>
+            <figure class="tst reveal" data-d="1">
+              <svg
+                class="qm"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  d="M9.6 6C6.5 7.3 4.5 10 4.5 13.4V18h6v-6h-3c0-2 1-3.6 3-4.6zM19.1 6c-3.1 1.3-5.1 4-5.1 7.4V18h6v-6h-3c0-2 1-3.6 3-4.6z"
+                />
+              </svg>
+              <blockquote>
+                "…quick access to estimated units sold and monthly sales data…"
+              </blockquote>
+              <p class="ctx">
+                Highlights fast access to per-listing sales estimates as the
+                feature she values most.
+              </p>
+              <figcaption class="who">
+                <span class="av" aria-hidden="true">NN</span
+                ><span><b>Neeti Negi</b><small>MarketBaaz user</small></span>
+              </figcaption>
+            </figure>
+            <figure class="tst reveal" data-d="2">
+              <svg
+                class="qm"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  d="M9.6 6C6.5 7.3 4.5 10 4.5 13.4V18h6v-6h-3c0-2 1-3.6 3-4.6zM19.1 6c-3.1 1.3-5.1 4-5.1 7.4V18h6v-6h-3c0-2 1-3.6 3-4.6z"
+                />
+              </svg>
+              <blockquote>
+                "Best for new sellers validating products and sourcing
+                suppliers."
+              </blockquote>
+              <p class="ctx">
+                Recommends it for product and keyword research, and mentions the
+                pricing and the launch kit.
+              </p>
+              <figcaption class="who">
+                <span class="av" aria-hidden="true">NT</span
+                ><span
+                  ><b>Neeraj Tarneja</b><small>MarketBaaz user</small></span
+                >
+              </figcaption>
+            </figure>
+          </div>
+          <div
+            class="tst-dots"
+            id="tstDots"
+            aria-label="Testimonial navigation"
+          ></div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+     16 — FOUNDER & COMPANY
+     ===================================================================== -->
+      <section class="section" style="padding-top: 0" aria-labelledby="fd-h">
+        <div class="wrap">
+          <div class="founder reveal">
+            <div class="f-photo">
+              <img
+                loading="lazy"
+                decoding="async"
+                src="https://marketbaaz.com/_next/image?url=%2Famar-bedi.jpg&w=640&q=75"
+                alt="Amar Bedi, founder of MarketBaaz and Prosync Infotech"
+                width="480"
+                height="600"
+              />
+              <div class="lbl">
+                <b>Amar Bedi</b
+                ><small>Founder, Prosync Infotech &amp; MarketBaaz</small>
+              </div>
+            </div>
+            <div>
+              <span class="eyebrow">Built by sellers, for sellers</span>
+              <h2
+                class="h2"
+                id="fd-h"
+                style="font-size: clamp(28px, 3.6vw, 42px)"
+              >
+                Made by people who've worked through the same problems.
+              </h2>
+              <p class="lead" style="font-size: 17px">
+                MarketBaaz is built by Prosync Infotech Private Limited, founded
+                by Amar Bedi — an Amazon e-commerce practitioner and serial
+                entrepreneur who has worked with Amazon sellers in New York and
+                Los Angeles and has spent a decade teaching private label, brand
+                reselling and global selling.
+              </p>
+              <div class="f-facts">
+                <div>
+                  <div class="n">14+</div>
+                  <div class="t">years in e-commerce</div>
+                </div>
+                <div>
+                  <div class="n">50,000+</div>
+                  <div class="t">
+                    entrepreneurs trained by ProSync over 10 years*
+                  </div>
+                </div>
+                <div>
+                  <div class="n">24</div>
+                  <div class="t">marketplaces MarketBaaz supports</div>
+                </div>
+              </div>
+              <p class="f-quote">
+                The vision: give the next generation of e-commerce entrepreneurs
+                better knowledge, better tools and a clearer path from idea to
+                brand.
+              </p>
+              <div class="principle">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg
+                ><span
+                  ><b>Our data principle:</b> every estimate shows its
+                  confidence, and where there isn't enough data, MarketBaaz says
+                  "not enough data yet" instead of inventing a number.</span
+                >
+              </div>
+              <p class="f-fine">
+                *Training figure refers to Amar Bedi and ProSync's education
+                programmes, not MarketBaaz subscribers.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+     17 — FAQ
+     ===================================================================== -->
+
+      <!-- =====================================================================
+     NEW — TRUST, DATA & RESPONSIBLE USE (content bible §04, §07)
+     ===================================================================== -->
+      <section class="section" id="trust" style="padding-top: 0" aria-labelledby="trust-h">
+        <div class="wrap">
+          <div class="center">
+            <span class="eyebrow reveal">Trust &amp; responsible use</span>
+            <h2 class="h2 reveal" id="trust-h" data-d="1">
+              Research aids, <span class="grad-text">not guarantees.</span>
+            </h2>
+            <p class="lead reveal" data-d="2">
+              What MarketBaaz does &mdash; and what still needs your judgement.
+            </p>
+          </div>
+          <div class="sc-grid light">
+            <div class="sc-card reveal"><h3>Estimates, not exact sales</h3><p>Figures are modelled from public signals and shown with confidence indicators. Use them to compare and shortlist, not to forecast your own sales.</p></div>
+            <div class="sc-card reveal" data-d="1"><h3>AI output is a draft</h3><p>Names, logos, listing copy and plans need human review. Validate product claims, intellectual property, advertising rules and marketplace compliance. Exclusivity is not guaranteed.</p></div>
+            <div class="sc-card reveal" data-d="2"><h3>Verify your suppliers</h3><p>Supplier tools help you build shortlists. Independently validate identity, quality, pricing, certifications, MOQ and terms. Suppliers are not verified by MarketBaaz.</p></div>
+            <div class="sc-card reveal" data-d="3"><h3>Name screening &ne; trademark</h3><p>Name availability screening is a preliminary check and is not trademark clearance. Consult a legal professional before you commit to a brand.</p></div>
+            <div class="sc-card reveal" data-d="1"><h3>Roadmap, not a promise</h3><p>Personal Mastery organises 90 days of tasks, habits and diary entries. It does not promise a successful launch within 90 days.</p></div>
+            <div class="sc-card reveal" data-d="2"><h3>Consent-based extension data</h3><p>The extension collects data only with your consent &mdash; which can include listing and related public marketplace information, depending on your settings. See the <a href="https://marketbaaz.com/privacy" target="_blank" rel="noopener">Privacy Policy</a>.</p></div>
+          </div>
+          <div class="ctas center reveal" style="margin-top:40px">
+            <a class="btn btn-primary" href="https://marketbaaz.com/sign-up" data-out data-cta="trust_primary">Start Your Product Research</a>
+            <a class="btn btn-ghost" href="#pricing" data-cta="trust_pricing">See Plans &amp; Pricing</a>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="section"
+        id="faq"
+        style="padding-top: 0"
+        aria-labelledby="faq-h"
+      >
+        <div class="wrap faq-grid">
+          <div class="faq-side">
+            <span class="eyebrow reveal">FAQs</span>
+            <h2 class="h2 reveal" id="faq-h" data-d="1">
+              Questions before you start?
+            </h2>
+            <p class="lead reveal" data-d="2" style="font-size: 17px">
+              Straight answers about data, plans, billing and refunds.
+            </p>
+            <div class="help reveal" data-d="3">
+              <b>Talk to the team</b>
+              <p>
+                Sales &amp; support: Mon–Sat, 10:00 am – 6:30 pm IST (closed on
+                public holidays).
+              </p>
+              <a class="tel" href="tel:+918796619259" data-contact="phone"
+                >+91 87966 19259</a
+              ><br />
+              <a
+                class="btn btn-ghost btn-sm"
+                style="margin-top: 12px"
+                href="https://marketbaaz.com/contact"
+                target="_blank"
+                rel="noopener"
+                data-contact="contact_page"
+                >Contact us</a
+              >
+            </div>
+          </div>
+          <div class="faq-list" id="faqList"></div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+     18 — FINAL CONVERSION SECTION
+     ===================================================================== -->
+      <section class="dark-sec final" id="final" aria-labelledby="final-h">
+        <div class="wrap">
+          <span class="eyebrow reveal">Your next move</span>
+          <h2 class="reveal" id="final-h" data-d="1">
+            Your Next Product Decision Deserves More Than
+            <span class="grad-text">Guesswork.</span>
+          </h2>
+          <p class="lead reveal" data-d="2">
+            Explore the market, evaluate product opportunities and prepare your
+            next brand launch with greater clarity using MarketBaaz.
+          </p>
+          <div class="ctas reveal" data-d="3">
+            <a
+              class="btn btn-light"
+              href="https://marketbaaz.com/sign-up"
+              data-out
+              data-cta="final_primary"
+              >Get Started with MarketBaaz
+              <svg
+                class="arrow"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14M13 6l6 6-6 6" /></svg
+            ></a>
+            <a
+              class="btn btn-outline-light"
+              href="#pricing"
+              data-cta="final_pricing"
+              >Explore Pricing</a
+            >
+          </div>
+          <p class="fine reveal" data-d="4">
+            Plans from ₹849/month, billed half-yearly · GST included · Figures
+            in MarketBaaz are estimates, not guarantees.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- =====================================================================
+     19 — FOOTER
+     ===================================================================== -->
+    <footer class="footer">
+      <div class="wrap">
+        <div class="f-top">
+          <div class="f-brand">
+            <a href="#top" class="logo" aria-label="MarketBaaz home"
+              ><img
+                loading="lazy"
+                src="https://marketbaaz.com/_next/image?url=%2Fbrand%2Fmarketbaaz-logo-horizontal-light.png&w=640&q=75"
+                alt="MarketBaaz"
+                width="150"
+                height="30"
+              /><span class="logo-txt">MarketBaaz</span></a
+            >
+            <p class="f-about">
+              MarketBaaz is an Amazon research and launch platform by
+              <b style="color: #c9d1e6">Prosync Infotech Private Limited</b>,
+              India.
+            </p>
+            <p class="f-about" style="margin-top: 10px">
+              Sales &amp; Support:
+              <a
+                href="tel:+918796619259"
+                style="color: #fff"
+                data-contact="phone_footer"
+                >+91 87966 19259</a
+              ><br />Mon–Sat, 10:00 am – 6:30 pm IST
+            </p>
+            <!-- TODO: add official social profile links (none are published on marketbaaz.com) -->
+          </div>
+          <div class="f-col">
+            <h4>Product</h4>
+            <ul>
+              <li><a href="#features">Features</a></li>
+              <li><a href="#demo">Product Demo</a></li>
+              <li><a href="#pricing">Pricing</a></li>
+              <li>
+                <a
+                  href="https://marketbaaz.com/chrome-extension"
+                  target="_blank"
+                  rel="noopener"
+                  >Chrome Extension</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="f-col">
+            <h4>Account</h4>
+            <ul>
+              <li>
+                <a href="https://marketbaaz.com/sign-in" data-out>Login</a>
+              </li>
+              <li>
+                <a
+                  href="https://marketbaaz.com/sign-up"
+                  data-out
+                  data-cta="footer_signup"
+                  >Create account</a
+                >
+              </li>
+              <li>
+                <a href="https://marketbaaz.com/" target="_blank" rel="noopener"
+                  >Official website</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://marketbaaz.com/about"
+                  target="_blank"
+                  rel="noopener"
+                  >About</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="f-col">
+            <h4>Legal &amp; help</h4>
+            <ul>
+              <li>
+                <a
+                  href="https://marketbaaz.com/privacy"
+                  target="_blank"
+                  rel="noopener"
+                  >Privacy Policy</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://marketbaaz.com/terms"
+                  target="_blank"
+                  rel="noopener"
+                  >Terms of Service</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://marketbaaz.com/refund-policy"
+                  target="_blank"
+                  rel="noopener"
+                  >Refund Policy</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://marketbaaz.com/contact"
+                  target="_blank"
+                  rel="noopener"
+                  data-contact="contact_footer"
+                  >Contact Us</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="f-disc">
+          <p>
+            <b style="color: #9aa5c3">Estimates disclaimer:</b> Sales, revenue,
+            search-volume, scores and other figures shown in MarketBaaz and on
+            this page are estimates for educational and research purposes only.
+            They are not financial, legal or business advice, and are not a
+            guarantee of sales, revenue or profit. Your results depend on your
+            product, market, execution and many factors outside MarketBaaz's
+            control.
+          </p>
+          <p>
+            <b style="color: #9aa5c3">Trademark notice:</b> MarketBaaz is not
+            affiliated with, endorsed by or sponsored by Amazon. Amazon and
+            related marks are trademarks of Amazon.com, Inc. or its affiliates.
+          </p>
+        </div>
+        <div class="f-bottom">
+          <span
+            >© <span id="yr">2026</span> Prosync Infotech Private Limited. All
+            rights reserved.</span
+          >
+          <span
+            ><a
+              href="https://marketbaaz.com/privacy"
+              target="_blank"
+              rel="noopener"
+              >Privacy</a
+            >
+            ·
+            <a
+              href="https://marketbaaz.com/terms"
+              target="_blank"
+              rel="noopener"
+              >Terms</a
+            >
+            ·
+            <a
+              href="https://marketbaaz.com/refund-policy"
+              target="_blank"
+              rel="noopener"
+              >Refunds</a
+            >
+            · <a href="#" id="cookieSettings">Cookie settings</a></span
+          >
+        </div>
+      </div>
+    </footer>
+
+    <!-- Mobile sticky CTA -->
+    <div class="sticky-cta" id="stickyCta" aria-hidden="true">
+      <div class="txt">
+        <b>Stop guessing what to sell</b>From ₹849/mo · GST incl.
+      </div>
+      <a
+        class="btn btn-primary"
+        href="https://marketbaaz.com/sign-up"
+        data-out
+        data-cta="sticky_mobile"
+        tabindex="-1"
+        >Get Started</a
+      >
+    </div>
+
+    <!-- Consent banner -->
+    <div
+      class="consent"
+      id="consent"
+      role="dialog"
+      aria-live="polite"
+      aria-label="Cookie consent"
+    >
+      <b>We use cookies to measure our ads.</b> With your permission, we use
+      analytics and advertising cookies (Google, Meta) to understand which
+      campaigns work. See our
+      <a href="https://marketbaaz.com/privacy" target="_blank" rel="noopener"
+        >Privacy Policy</a
+      >.
+      <div class="row">
+        <button class="btn btn-outline-light" type="button" id="consentReject">
+          Reject
+        </button>
+        <button class="btn btn-light" type="button" id="consentAccept">
+          Accept
+        </button>
+      </div>
+    </div>
+
+    <script src="js/main.js" defer></script>
+  </body>
+</html>
