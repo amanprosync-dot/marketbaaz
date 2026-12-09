@@ -15,20 +15,25 @@
      ===================================================================== -->
 
     <title>
-      MarketBaaz — Amazon Product Research &amp; Brand Launch Platform
+      Amazon Product Research Tool &amp; Launch Platform | MarketBaaz
     </title>
     <meta
       name="description"
-      content="Find what to sell on Amazon with estimated sales, revenue, keyword and competitor data across 24 marketplaces. Decode any ASIN, then build and launch your brand with MarketBaaz."
+      content="Find what to sell on Amazon with estimated sales, revenue, keyword and competitor data across 24 marketplaces. Decode any ASIN and launch your brand."
     />
-    <meta name="robots" content="noindex, follow" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1"
+    />
+    <meta name="author" content="Prosync Infotech Private Limited" />
     <meta name="theme-color" content="#07060F" />
 
-    <!-- TODO: set to the final landing-page URL before going live -->
-    <link rel="canonical" href="https://marketbaaz.com/" />
+    <!-- TODO: temporary Vercel URL — update to the final landing-page URL before going live -->
+    <link rel="canonical" href="https://marketbaaz.vercel.app/" />
 
     <!-- Open Graph / social -->
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_IN" />
     <meta property="og:site_name" content="MarketBaaz" />
     <meta
       property="og:title"
@@ -38,13 +43,17 @@
       property="og:description"
       content="Research products, decode any ASIN and turn a product into a launch-ready brand. Amazon research and launch platform by Prosync Infotech."
     />
-    <meta property="og:url" content="https://marketbaaz.com/" />
+    <meta property="og:url" content="https://marketbaaz.vercel.app/" />
     <meta
       property="og:image"
       content="https://marketbaaz.com/brand/marketbaaz-og-image.png"
     />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="MarketBaaz — Amazon product research and brand launch platform"
+    />
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
@@ -57,6 +66,11 @@
     <meta
       name="twitter:image"
       content="https://marketbaaz.com/brand/marketbaaz-og-image.png"
+    />
+
+    <meta
+      name="twitter:image:alt"
+      content="MarketBaaz — Amazon product research and brand launch platform"
     />
 
     <link rel="preconnect" href="https://marketbaaz.com" />
@@ -93,6 +107,16 @@
             }
           },
           {
+            "@type": "WebSite",
+            "name": "MarketBaaz",
+            "url": "https://marketbaaz.vercel.app/",
+            "inLanguage": "en-IN",
+            "publisher": {
+              "@type": "Organization",
+              "name": "Prosync Infotech Private Limited"
+            }
+          },
+          {
             "@type": "SoftwareApplication",
             "name": "MarketBaaz",
             "applicationCategory": "BusinessApplication",
@@ -120,6 +144,67 @@
                 "price": "24594",
                 "priceCurrency": "INR",
                 "url": "https://marketbaaz.com/pricing"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is MarketBaaz?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "MarketBaaz is an Amazon research and launch platform by Prosync Infotech Private Limited. It combines a Chrome extension for product and keyword research, the Sales Decoder for single-ASIN analysis, market insights, the AI Brand Machine and a 90-day launch plan in one workspace."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do I need an Amazon seller account?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. You can research products without an Amazon seller account. You do need a MarketBaaz account to see the figures."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which Amazon marketplaces are supported?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "All 24: US, Canada, Mexico, Brazil, UK, Germany, France, Italy, Spain, Netherlands, Sweden, Poland, Belgium, Ireland, Austria, Turkey, UAE, Saudi Arabia, Egypt, South Africa, Japan, India, Singapore and Australia. English pages are read most reliably; other languages are best-effort."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How accurate are the sales estimates?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "They are estimates, not Amazon's actual sales data. MarketBaaz combines on-page signals such as the \"bought in past month\" badge, Best Sellers Rank, price and reviews with a category sales model. Each figure shows a confidence level. Use estimates to compare and shortlist products, not as a forecast of your own sales."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What is the Sales Decoder?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Enter one ASIN and the Sales Decoder returns a score out of 100 and ten graded reports: profit after fees, listing quality, keywords, review signals, competitor gaps, ad safety, FBA or FBM, inventory risk, private-label fit and an action plan. Scores are research aids, not guarantees."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is the Chrome Extension free?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "It's free to install from the Chrome Web Store and is included in every MarketBaaz plan. To see the figures you need a MarketBaaz account, and some features (like keyword research) are included from Pro."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does subscription billing work?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "MarketBaaz is a recurring subscription, billed half-yearly or monthly. All prices include GST. Half-yearly totals: Starter ₹5,094, Pro ₹14,994, Scale ₹24,594. You can cancel any time."
+                }
               }
             ]
           }
@@ -459,7 +544,20 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
      03 — CREDIBILITY STRIP (figures from marketbaaz.com)
      ===================================================================== -->
       <!-- Feature ticker -->
-      <div class="ticker" aria-hidden="true"><div class="ticker-track"><span>Product Research</span><span>Keyword Intelligence</span><span>Sales Decoder</span><span>Brand Machine</span><span>Supplier Discovery</span><span>Chrome Extension</span><span>24 Marketplaces</span><span>90-Day Launch Plan</span><span>Brand · Seller · Category Insights</span><span>Product Research</span><span>Keyword Intelligence</span><span>Sales Decoder</span><span>Brand Machine</span><span>Supplier Discovery</span><span>Chrome Extension</span><span>24 Marketplaces</span><span>90-Day Launch Plan</span><span>Brand · Seller · Category Insights</span></div></div>
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-track">
+          <span>Product Research</span><span>Keyword Intelligence</span
+          ><span>Sales Decoder</span><span>Brand Machine</span
+          ><span>Supplier Discovery</span><span>Chrome Extension</span
+          ><span>24 Marketplaces</span><span>90-Day Launch Plan</span
+          ><span>Brand · Seller · Category Insights</span
+          ><span>Product Research</span><span>Keyword Intelligence</span
+          ><span>Sales Decoder</span><span>Brand Machine</span
+          ><span>Supplier Discovery</span><span>Chrome Extension</span
+          ><span>24 Marketplaces</span><span>90-Day Launch Plan</span
+          ><span>Brand · Seller · Category Insights</span>
+        </div>
+      </div>
 
       <section class="strip" aria-label="MarketBaaz at a glance">
         <div class="wrap">
@@ -1672,10 +1770,50 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             </p>
           </div>
           <div class="mk-grid">
-            <div class="mk-card reveal"><h3>Americas <small>4</small></h3><ul><li>United States <i>amazon.com</i></li><li>Canada <i>.ca</i></li><li>Mexico <i>.com.mx</i></li><li>Brazil <i>.com.br</i></li></ul></div>
-            <div class="mk-card reveal" data-d="1"><h3>Europe <small>12</small></h3><ul><li>United Kingdom <i>.co.uk</i></li><li>Germany <i>.de</i></li><li>France <i>.fr</i></li><li>Italy <i>.it</i></li><li>Spain <i>.es</i></li><li>Netherlands <i>.nl</i></li><li>Sweden <i>.se</i></li><li>Poland <i>.pl</i></li><li>Belgium <i>.com.be</i></li><li>Ireland <i>.ie</i></li><li>Austria <i>.at</i></li><li>Turkey <i>.com.tr</i></li></ul></div>
-            <div class="mk-card reveal" data-d="2"><h3>Middle East &amp; Africa <small>4</small></h3><ul><li>UAE <i>.ae</i></li><li>Saudi Arabia <i>.sa</i></li><li>Egypt <i>.eg</i></li><li>South Africa <i>.co.za</i></li></ul></div>
-            <div class="mk-card reveal" data-d="3"><h3>Asia-Pacific <small>4</small></h3><ul><li>Japan <i>.co.jp</i></li><li>India <i>.in</i></li><li>Singapore <i>.sg</i></li><li>Australia <i>.com.au</i></li></ul></div>
+            <div class="mk-card reveal">
+              <h3>Americas <small>4</small></h3>
+              <ul>
+                <li>United States <i>amazon.com</i></li>
+                <li>Canada <i>.ca</i></li>
+                <li>Mexico <i>.com.mx</i></li>
+                <li>Brazil <i>.com.br</i></li>
+              </ul>
+            </div>
+            <div class="mk-card reveal" data-d="1">
+              <h3>Europe <small>12</small></h3>
+              <ul>
+                <li>United Kingdom <i>.co.uk</i></li>
+                <li>Germany <i>.de</i></li>
+                <li>France <i>.fr</i></li>
+                <li>Italy <i>.it</i></li>
+                <li>Spain <i>.es</i></li>
+                <li>Netherlands <i>.nl</i></li>
+                <li>Sweden <i>.se</i></li>
+                <li>Poland <i>.pl</i></li>
+                <li>Belgium <i>.com.be</i></li>
+                <li>Ireland <i>.ie</i></li>
+                <li>Austria <i>.at</i></li>
+                <li>Turkey <i>.com.tr</i></li>
+              </ul>
+            </div>
+            <div class="mk-card reveal" data-d="2">
+              <h3>Middle East &amp; Africa <small>4</small></h3>
+              <ul>
+                <li>UAE <i>.ae</i></li>
+                <li>Saudi Arabia <i>.sa</i></li>
+                <li>Egypt <i>.eg</i></li>
+                <li>South Africa <i>.co.za</i></li>
+              </ul>
+            </div>
+            <div class="mk-card reveal" data-d="3">
+              <h3>Asia-Pacific <small>4</small></h3>
+              <ul>
+                <li>Japan <i>.co.jp</i></li>
+                <li>India <i>.in</i></li>
+                <li>Singapore <i>.sg</i></li>
+                <li>Australia <i>.com.au</i></li>
+              </ul>
+            </div>
           </div>
           <div class="note-box reveal">
             <h3>How the estimates work</h3>
@@ -1691,7 +1829,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           </div>
         </div>
       </section>
-
 
       <section class="section" aria-labelledby="aud-h">
         <div class="wrap">
@@ -2103,7 +2240,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <!-- =====================================================================
      NEW — TRUST, DATA & RESPONSIBLE USE (content bible §04, §07)
      ===================================================================== -->
-      <section class="section" id="trust" style="padding-top: 0" aria-labelledby="trust-h">
+      <section
+        class="section"
+        id="trust"
+        style="padding-top: 0"
+        aria-labelledby="trust-h"
+      >
         <div class="wrap">
           <div class="center">
             <span class="eyebrow reveal">Trust &amp; responsible use</span>
@@ -2115,16 +2257,71 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             </p>
           </div>
           <div class="sc-grid light">
-            <div class="sc-card reveal"><h3>Estimates, not exact sales</h3><p>Figures are modelled from public signals and shown with confidence indicators. Use them to compare and shortlist, not to forecast your own sales.</p></div>
-            <div class="sc-card reveal" data-d="1"><h3>AI output is a draft</h3><p>Names, logos, listing copy and plans need human review. Validate product claims, intellectual property, advertising rules and marketplace compliance. Exclusivity is not guaranteed.</p></div>
-            <div class="sc-card reveal" data-d="2"><h3>Verify your suppliers</h3><p>Supplier tools help you build shortlists. Independently validate identity, quality, pricing, certifications, MOQ and terms. Suppliers are not verified by MarketBaaz.</p></div>
-            <div class="sc-card reveal" data-d="3"><h3>Name screening &ne; trademark</h3><p>Name availability screening is a preliminary check and is not trademark clearance. Consult a legal professional before you commit to a brand.</p></div>
-            <div class="sc-card reveal" data-d="1"><h3>Roadmap, not a promise</h3><p>Personal Mastery organises 90 days of tasks, habits and diary entries. It does not promise a successful launch within 90 days.</p></div>
-            <div class="sc-card reveal" data-d="2"><h3>Consent-based extension data</h3><p>The extension collects data only with your consent &mdash; which can include listing and related public marketplace information, depending on your settings. See the <a href="https://marketbaaz.com/privacy" target="_blank" rel="noopener">Privacy Policy</a>.</p></div>
+            <div class="sc-card reveal">
+              <h3>Estimates, not exact sales</h3>
+              <p>
+                Figures are modelled from public signals and shown with
+                confidence indicators. Use them to compare and shortlist, not to
+                forecast your own sales.
+              </p>
+            </div>
+            <div class="sc-card reveal" data-d="1">
+              <h3>AI output is a draft</h3>
+              <p>
+                Names, logos, listing copy and plans need human review. Validate
+                product claims, intellectual property, advertising rules and
+                marketplace compliance. Exclusivity is not guaranteed.
+              </p>
+            </div>
+            <div class="sc-card reveal" data-d="2">
+              <h3>Verify your suppliers</h3>
+              <p>
+                Supplier tools help you build shortlists. Independently validate
+                identity, quality, pricing, certifications, MOQ and terms.
+                Suppliers are not verified by MarketBaaz.
+              </p>
+            </div>
+            <div class="sc-card reveal" data-d="3">
+              <h3>Name screening &ne; trademark</h3>
+              <p>
+                Name availability screening is a preliminary check and is not
+                trademark clearance. Consult a legal professional before you
+                commit to a brand.
+              </p>
+            </div>
+            <div class="sc-card reveal" data-d="1">
+              <h3>Roadmap, not a promise</h3>
+              <p>
+                Personal Mastery organises 90 days of tasks, habits and diary
+                entries. It does not promise a successful launch within 90 days.
+              </p>
+            </div>
+            <div class="sc-card reveal" data-d="2">
+              <h3>Consent-based extension data</h3>
+              <p>
+                The extension collects data only with your consent &mdash; which
+                can include listing and related public marketplace information,
+                depending on your settings. See the
+                <a
+                  href="https://marketbaaz.com/privacy"
+                  target="_blank"
+                  rel="noopener"
+                  >Privacy Policy</a
+                >.
+              </p>
+            </div>
           </div>
-          <div class="ctas center reveal" style="margin-top:40px">
-            <a class="btn btn-primary" href="https://marketbaaz.com/sign-up" data-out data-cta="trust_primary">Start Your Product Research</a>
-            <a class="btn btn-ghost" href="#pricing" data-cta="trust_pricing">See Plans &amp; Pricing</a>
+          <div class="ctas center reveal" style="margin-top: 40px">
+            <a
+              class="btn btn-primary"
+              href="https://marketbaaz.com/sign-up"
+              data-out
+              data-cta="trust_primary"
+              >Start Your Product Research</a
+            >
+            <a class="btn btn-ghost" href="#pricing" data-cta="trust_pricing"
+              >See Plans &amp; Pricing</a
+            >
           </div>
         </div>
       </section>
