@@ -50,6 +50,12 @@
     ['Unstructured launch planning','AI brand creation + a structured 90-day plan']
   ];
 
+  /* VIDEO / GIF for a demo tab: add a "media" line to that tab below. Examples:
+       media:'videos/product.mp4'                  silent clip that autoplays and loops (like a GIF)
+       media:'videos/product.gif'                  GIF
+       media:'videos/product.mp4', vsl:true        VSL with sound: visitor presses play
+       media:'https://youtu.be/VIDEO_ID'           YouTube (a Vimeo link works too)
+     A tab with no "media" line keeps showing its screenshot. */
   var DEMO = [
     { key:'product', label:'Product Research', plan:['all','All plans'],
       title:'Spot demand on the page you\'re already on',
@@ -282,11 +288,30 @@
       '</div><div class="cat" style="margin-top:10px"><div class="k">Est. monthly demand trend</div><div class="bars">' +
       h.map(function(v,i){ return '<i style="height:' + v + '%;animation-delay:' + (i*0.05) + 's"></i>'; }).join('') + '</div></div></div>';
   }
+  /* Video, GIF or YouTube/Vimeo player for a tab that has "media" set */
+  function mediaHTML(d){
+    var src = d.media, label = esc(d.cap || d.title);
+    var yt = src.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/);
+    var vm = src.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+    if(yt || vm){
+      var url = yt ? 'https://www.youtube-nocookie.com/embed/' + yt[1] + '?rel=0' : 'https://player.vimeo.com/video/' + vm[1];
+      return '<iframe class="demo-embed" src="' + url + '" title="' + label + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+    }
+    if(/\.(mp4|webm)(\?.*)?$/i.test(src)){
+      var play = d.vsl ? 'controls preload="metadata"' : reduceMotion ? 'controls muted loop preload="metadata"' : 'autoplay muted loop';
+      var poster = d.img ? ' poster="' + IMG(d.img, 1920) + '"' : '';
+      return '<video class="demo-video" src="' + esc(src) + '" ' + play + ' playsinline' + poster + ' aria-label="' + label + '"></video>';
+    }
+    return '<img class="shot" src="' + esc(src) + '" alt="' + label + '" decoding="async">';
+  }
   function renderDemo(i, focus){
     var d = DEMO[i], panel = $('#demoPanel');
     $('#demoTabs').querySelectorAll('.tab').forEach(function(t, j){ t.setAttribute('aria-selected', String(j === i)); t.tabIndex = j === i ? 0 : -1; });
     panel.setAttribute('aria-labelledby', 'tab-' + d.key);
-    var media = d.mock
+    var bar = '<div class="browser"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span class="url">MarketBaaz · ' + esc(d.label) + '</span></div>';
+    var media = d.media
+      ? bar + mediaHTML(d) + (d.cap ? '<div class="shot-cap"><span>' + esc(d.cap) + '</span></div>' : '') + '</div>'
+      : d.mock
       ? '<div class="browser"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span class="url">MarketBaaz · ' + esc(d.label) + '</span></div>' + mockHTML(d.mock) + '</div>'
       : '<div class="browser"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span class="url">MarketBaaz · ' + esc(d.label) + '</span></div>' +
         '<img class="shot" src="' + IMG(d.img, 1920) + '" alt="Real screenshot: ' + esc(d.cap) + '" width="1600" height="1000" decoding="async">' +
@@ -295,7 +320,7 @@
       ? '<a class="btn btn-primary" href="https://chromewebstore.google.com/detail/abknealimmklhcpbjifhpnpafakeeede" target="_blank" rel="noopener" data-chrome="demo_tab">' + esc(d.cta) + ' ' + arrow + '</a>'
       : '<a class="btn btn-primary" href="' + SIGNUP + '" data-out data-cta="demo_' + d.key + '">' + esc(d.cta) + ' ' + arrow + '</a>';
     panel.innerHTML =
-      '<div class="demo-copy demo-fade"><div class="meta"><span class="tag ' + d.plan[0] + '">' + esc(d.plan[1]) + '</span>' + (d.mock ? '<span class="tag illus">Illustrative</span>' : '<span class="tag real">Real product</span>') + '</div>' +
+      '<div class="demo-copy demo-fade"><div class="meta"><span class="tag ' + d.plan[0] + '">' + esc(d.plan[1]) + '</span>' + (d.mock && !d.media ? '<span class="tag illus">Illustrative</span>' : '<span class="tag real">Real product</span>') + '</div>' +
       '<h3>' + esc(d.title) + '</h3><p class="exp">' + esc(d.exp) + '</p>' +
       '<div class="benefit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 15 8.5 22 9.3l-5 4.9 1.2 7L12 17.8 5.8 21.2 7 14.2 2 9.3 9 8.5z"/></svg><div><b>Why it matters</b><span>' + esc(d.benefit) + '</span></div></div>' +
       cta + '</div><div class="demo-media demo-fade">' + media + '</div>';

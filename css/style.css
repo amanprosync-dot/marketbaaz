@@ -9,7 +9,7 @@
   --r-xl: 28px;
   --wrap: 1200px;
   --gutter: clamp(18px, 4vw, 32px);
-  --sec: clamp(72px, 10vw, 128px);
+  --sec: clamp(40px, 5vw, 64px);
   --nav-h: 68px;
   --brand: #2BA3DC;
   --brand-600: #1790C8;
@@ -2748,7 +2748,7 @@ ol {
    ===================================================================== */
 .final {
   text-align: center;
-  padding-block: clamp(88px, 12vw, 150px);
+  padding-block: clamp(56px, 7vw, 88px);
 }
 .final h2 {
   max-width: 900px;
@@ -3498,3 +3498,83 @@ body::after{ content:""; position:fixed; inset:0; z-index:-1; pointer-events:non
 .btn-primary.btn-glass .arrow{ color:#F650AA; }
 .btn-primary.btn-glass::after{ background:linear-gradient(110deg,transparent 30%,rgba(246,80,170,.28) 50%,transparent 70%); }
 .btn-primary.btn-glass:hover{ background:linear-gradient(160deg,#241a3d,#171233); border-color:#FF7BC0; transform:translateY(-2px); box-shadow:0 0 0 7px rgba(246,80,170,.14), 0 0 38px -2px rgba(246,80,170,.8), inset 0 0 22px rgba(246,80,170,.2); }
+
+/* ---------- Audience card icons: neon hexagon badge ---------- */
+.aud .who { gap: 16px; }
+.aud .who span {
+  position: relative;
+  isolation: isolate;
+  width: 54px;
+  height: 60px;
+  border-radius: 0;
+  background: linear-gradient(160deg, #22c3ee, #8b5cff 50%, #ff4fa3);
+  box-shadow: none;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  transition: transform 0.35s ease;
+}
+/* dark centre, leaving a 2px gradient edge */
+.aud .who span::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  z-index: -1;
+  clip-path: inherit;
+  background: radial-gradient(circle at 50% 50%, rgba(139, 92, 255, 0.45), transparent 72%), #130e24;
+  transition: opacity 0.35s ease;
+}
+.aud .who svg {
+  width: 25px;
+  height: 25px;
+  color: #fff;
+  stroke-width: 1.7;
+  filter: drop-shadow(0 0 3px #ff4fa3) drop-shadow(0 0 8px rgba(139, 92, 255, 0.9));
+}
+/* on hover the badge turns solid */
+.aud:hover .who span { transform: scale(1.1); }
+.aud:hover .who span::before { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .aud .who span,
+  .aud .who span::before { transition: none; }
+}
+
+/* ---------- Comparison table: cross vs tick ---------- */
+.cmp th,
+.cmp td { vertical-align: middle; padding-top: 16px; padding-bottom: 16px; }
+.cmp thead th { font-size: 14px; letter-spacing: 0; text-transform: none; }
+.cmp thead th.mb { background: rgba(52, 211, 153, 0.12); color: #34d399; font-size: 15px; }
+.cmp tbody th { font-size: 15px; }
+.cmp td.man,
+.cmp td.mb { position: relative; padding-left: 52px; font-size: 15px; }
+.cmp td.mb { background: rgba(52, 211, 153, 0.07); font-weight: 600; }
+.cmp td.man::before,
+.cmp td.mb::before {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+}
+.cmp td.man::before { content: "\2715" / ""; background: rgba(248, 113, 113, 0.16); color: #ff8080; }
+.cmp td.mb::before { content: "\2713" / ""; background: #34d399; color: #06281b; }
+.cmp tbody tr:hover th,
+.cmp tbody tr:hover td.man { background: rgba(255, 255, 255, 0.04); }
+.cmp tbody tr:hover td.mb { background: rgba(52, 211, 153, 0.14); }
+
+/* ---------- Demo tabs: video / embedded player ---------- */
+.demo-video,
+.demo-embed {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  border: 0;
+  background: #000;
+  object-fit: contain;
+}
