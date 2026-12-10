@@ -84,7 +84,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 -->
 
     <link rel="stylesheet" href="css/style.css" />
-    <link rel="stylesheet" href="css/style-dark.css" />
   </head>
 
   <body class="no-js">
@@ -643,6 +642,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                 90-day plan.
               </div>
             </article>
+            <article class="pain pain-wide reveal">
+              <p class="pain-only">
+                Check estimated monthly sales and the Sales Decoder&rsquo;s
+                inventory risk report before you place the order.
+              </p>
+            </article>
           </div>
         </div>
       </section>
@@ -1114,7 +1119,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           </ol>
           <div class="center reveal" style="margin-top: 28px">
             <a
-              class="btn btn-primary"
+              class="btn btn-primary btn-glass"
               href="https://marketbaaz.com/sign-up"
               data-out
               data-cta="how_cta"
@@ -1657,6 +1662,44 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </div>
       </section>
 
+      <section class="section" id="marketplaces-2" aria-labelledby="mkt-h-2">
+        <div class="wrap">
+          <div class="center">
+            <span class="eyebrow reveal">Marketplace coverage</span>
+            <h2 class="h2 reveal" id="mkt-h-2" data-d="1">
+              24 Amazon storefronts,
+              <span class="grad-text">one research workspace.</span>
+            </h2>
+            <p class="lead reveal" data-d="2">
+              The Chrome extension lists 24 Amazon storefronts. Coverage refers
+              to extension storefronts &mdash; feature availability can vary by
+              module and market.
+            </p>
+          </div>
+          <div class="gl reveal" id="mk-map">
+            <canvas role="img" aria-label="World map with pins on the 24 supported Amazon storefront countries"></canvas>
+            <div class="gl-tip" aria-hidden="true"></div>
+            <div class="gl-chips">
+              <button type="button" class="gl-chip" data-r="ap" aria-pressed="false">Asia-Pacific<small>4</small></button><button type="button" class="gl-chip" data-r="am" aria-pressed="false">Americas<small>4</small></button><button type="button" class="gl-chip" data-r="eu" aria-pressed="false">Europe<small>12</small></button><button type="button" class="gl-chip" data-r="mea" aria-pressed="false">Middle East &amp; Africa<small>4</small></button>
+            </div>
+            <p class="gl-hint">Hover or tap a pin for the storefront &middot; pick a region to zoom in</p>
+            <ul class="sr-only"><li>United States amazon.com</li><li>Canada .ca</li><li>Mexico .com.mx</li><li>Brazil .com.br</li><li>United Kingdom .co.uk</li><li>Germany .de</li><li>France .fr</li><li>Italy .it</li><li>Spain .es</li><li>Netherlands .nl</li><li>Sweden .se</li><li>Poland .pl</li><li>Belgium .com.be</li><li>Ireland .ie</li><li>Austria .at</li><li>Turkey .com.tr</li><li>UAE .ae</li><li>Saudi Arabia .sa</li><li>Egypt .eg</li><li>South Africa .co.za</li><li>Japan .co.jp</li><li>India .in</li><li>Singapore .sg</li><li>Australia .com.au</li></ul>
+          </div>
+          <div class="note-box reveal">
+            <h3>How the estimates work</h3>
+            <p>
+              MarketBaaz combines public Amazon listing signals &mdash; such as
+              rank, price, reviews and purchase badges &mdash; with
+              category-level sales modelling. Estimates are
+              <b>not actual competitor sales records</b>, so a confidence
+              indicator is shown to help you tell stronger estimates from weaker
+              ones. English-language pages are read most reliably; other
+              languages are best effort.
+            </p>
+          </div>
+        </div>
+      </section>
+
       <section class="section" aria-labelledby="aud-h">
         <div class="wrap">
           <div class="center">
@@ -2174,8 +2217,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                 Sales &amp; support: Mon–Sat, 10:00 am – 6:30 pm IST (closed on
                 public holidays).
               </p>
-              <a class="tel" href="tel:+918796619259" data-contact="phone"
-                >+91 87966 19259</a
+              <a class="tel" href="tel:+919217529365" data-contact="phone"
+                >+91 92175 29365</a
               ><br />
               <a
                 class="btn btn-ghost btn-sm"
@@ -2264,10 +2307,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             <p class="f-about" style="margin-top: 10px">
               Sales &amp; Support:
               <a
-                href="tel:+918796619259"
+                href="tel:+919217529365"
                 style="color: #fff"
                 data-contact="phone_footer"
-                >+91 87966 19259</a
+                >+91 92175 29365</a
               ><br />Mon–Sat, 10:00 am – 6:30 pm IST
             </p>
             <!-- TODO: add official social profile links (none are published on marketbaaz.com) -->
@@ -2444,5 +2487,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     </div>
 
     <script src="js/main.js" defer></script>
+    <script src="js/worldmap.js" defer></script>
   </body>
 </html>

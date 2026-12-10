@@ -139,7 +139,7 @@
     ['What is the Seller Central integration?','<p>An optional, read-only connection to your Amazon Seller Central account that can show your own revenue, orders, units, inventory cover, fees and eligible brand search reports. It is being rolled out in stages, so availability depends on Amazon permissions, account eligibility and your plan. It is not required, MarketBaaz does not ask for your Amazon password, and you can disconnect any time.</p>'],
     ['Does MarketBaaz guarantee sales or profit?','<p>No. Research estimates and AI-generated drafts are informational and need your independent review. Name availability screening is not trademark clearance, and suppliers should be verified by you.</p>'],
     ['Is there a free trial?','<p>The extension page references trial access, but duration and limits are not published here. Please confirm current trial terms with the team before subscribing.</p>'],
-    ['How can I contact customer support?','<p>Call +91 87966 19259 (Mon–Sat, 10:00 am – 6:30 pm IST, closed on public holidays) or use the <a href="https://marketbaaz.com/contact" target="_blank" rel="noopener" data-contact="faq_contact">contact page</a>. Inside the app, Ask Baaz — the AI support assistant — answers common questions.</p>']
+    ['How can I contact customer support?','<p>Call +91 92175 29365 (Mon–Sat, 10:00 am – 6:30 pm IST, closed on public holidays) or use the <a href="https://marketbaaz.com/contact" target="_blank" rel="noopener" data-contact="faq_contact">contact page</a>. Inside the app, Ask Baaz — the AI support assistant — answers common questions.</p>']
   ];
 
   /* ---------------------------------------------------------------
@@ -188,13 +188,11 @@
   function track(event, data){
     var payload = Object.assign({ event:event }, ATTR, data || {});
     window.dataLayer.push(payload);
-    /* Meta Pixel direct (if not using GTM): if(window.fbq && consentGranted) fbq('trackCustom', event, data); */
+    /* Meta Pixel direct (if not using GTM): if(window.fbq) fbq('trackCustom', event, data); (only after consent) */
   }
 
   /* Consent (Google Consent Mode v2) */
-  var consentGranted = false;
   function grantConsent(){
-    consentGranted = true;
     gtag('consent','update',{ ad_storage:'granted', ad_user_data:'granted', ad_personalization:'granted', analytics_storage:'granted' });
     track('mb_consent_granted');
     /* [PLACEHOLDER] If loading Meta Pixel directly, inject it here, after consent. */
