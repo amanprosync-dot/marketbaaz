@@ -349,11 +349,23 @@
     var el = $('#reports');
     el.innerHTML = REPORTS.map(function(r, i){
       return '<button type="button" class="rep reveal" aria-expanded="false"><span class="rn">' + String(i + 1).padStart(2,'0') + '</span><h3>' + esc(r[0]) + '</h3>' +
-        '<span class="bar" aria-hidden="true"><i data-w="' + r[2] + '"></i></span><span class="more">' + esc(r[1]) + ' <em style="font-style:normal;color:#8A5300">(Bar = illustrative grade.)</em></span></button>';
+        '<span class="bar" aria-hidden="true"><i data-w="' + r[2] + '"></i></span><span class="more"><span class="more-in">' + esc(r[1]) + ' <em style="font-style:normal;opacity:.65">(Bar = illustrative grade.)</em></span></span></button>';
     }).join('');
     el.querySelectorAll('.rep').forEach(function(b){
       b.addEventListener('click', function(){ b.setAttribute('aria-expanded', String(b.getAttribute('aria-expanded') !== 'true')); });
     });
+    /* when the section scrolls into view, open the cards one after another (visitors can still close any of them) */
+    function openAll(){
+      el.querySelectorAll('.rep').forEach(function(b, i){
+        setTimeout(function(){ b.setAttribute('aria-expanded', 'true'); }, reduceMotion ? 0 : 350 + i * 220);
+      });
+    }
+    if('IntersectionObserver' in window){
+      var io = new IntersectionObserver(function(en){
+        if(en[0].isIntersecting){ io.disconnect(); openAll(); }
+      }, { threshold: 0.3 });
+      io.observe(el);
+    } else { openAll(); }
   }
 
   /* Brand kit list */
