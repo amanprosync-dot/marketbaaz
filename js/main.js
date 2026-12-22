@@ -447,7 +447,7 @@
   /* Personal Mastery day grid */
   function initDayGrid(){
     var g = $('#dayGrid'), html = '';
-    for(var i = 0; i < 45; i++){ html += '<i' + (i < 31 ? ' class="on"' : '') + '></i>'; }
+    for(var i = 0; i < 30; i++){ html += '<i' + (i < 16 ? ' class="on"' : '') + '></i>'; }
     g.innerHTML = html;
   }
 

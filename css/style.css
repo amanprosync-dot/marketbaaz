@@ -3721,3 +3721,156 @@ body::after{ content:""; position:fixed; inset:0; z-index:-1; pointer-events:non
 .mii-foot .in-flag { width: 16px; height: 16px; }
 .mii-top { margin: 0 0 12px; }
 .mii-top .mii { margin: 0; }
+
+/* show a screenshot uncropped */
+.b .shot-wrap img.shot-full {
+  aspect-ratio: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+.b .shot-wrap.shot-wrap-sm {
+  max-width: none;
+}
+.b .shot-wrap img.shot-full {
+  width: 100%;
+  height: 340px;          /* fixed frame height: the card does not grow */
+  aspect-ratio: auto;
+  object-fit: contain;    /* whole image visible, never cropped */
+  object-position: center;
+}
+.b-1 .vis {
+  margin-top: 0;
+  padding-top: 14px;
+}
+.b-1 .vis {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+.b-1 .shot-wrap.shot-wrap-sm {
+  flex: 1;
+  position: relative;
+  min-height: 340px;
+}
+.b-1 .shot-wrap img.shot-full {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+/* frame hugs the image: width follows the image's proportions */
+.b-1 .shot-wrap.shot-wrap-sm {
+  flex: 0 1 auto;
+  aspect-ratio: 632 / 691;
+  max-width: 100%;
+  margin: 0 auto;
+}
+/* Product Intelligence card: narrower, sized to its image; neighbours widen to fill the row */
+@media (min-width: 981px) {
+  .b-1 { grid-column: span 2; }
+  .b-2,
+  .b-3 { grid-column: span 4; }
+}
+.idea .idea-sub { margin: 18px 0 2px; }
+.idea li.net span { color: #7CF0B5; font-weight: 700; }
+/* tidy the product card: even spacing, one section heading style */
+.idea .idea-sub {
+  margin: 20px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--dark-line);
+}
+.idea .idea-sub + ul { margin-top: 10px; }
+.idea li.net { padding-top: 10px; }
+.idea li.net span:first-child { color: #fff; font-weight: 700; }
+.idea li.net span:last-child { color: #7CF0B5; font-weight: 700; }
+.kit .shot-wrap img.shot-report {
+  aspect-ratio: auto;
+  height: auto;
+  object-fit: contain;
+}
+.idea-cta { margin-top: 24px; }
+.idea .ph.ph-photo {
+  width: 56px;
+  height: 80px;
+  padding: 4px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 0 30px -6px rgba(255, 79, 163, 0.55);
+}
+.idea .ph.ph-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.idea .prod > div { min-width: 0; }
+
+/* product header: framed panel, gradient-ringed photo, tidy title */
+.idea .prod {
+  padding: 14px;
+  gap: 16px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(139, 92, 255, 0.16), rgba(255, 79, 163, 0.08));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.idea .ph.ph-photo {
+  width: 72px;
+  height: auto;
+  aspect-ratio: 57 / 96;   /* the photo's own shape: shown whole, edge to edge */
+  padding: 0;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #ffffff, #f4eefc);
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+}
+.idea .prod b {
+  font-size: 16px;
+  line-height: 1.3;
+  text-wrap: balance;
+  margin-top: 6px;
+}
+.idea .prod small {
+  display: block;
+  margin-top: 6px;
+  font-size: 11.5px;
+}
+.prod-chips { display: flex; gap: 6px; }
+.prod-chips i {
+  font-style: normal;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #ffd1ea;
+  background: rgba(255, 79, 163, 0.16);
+  border: 1px solid rgba(255, 130, 200, 0.35);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+/* alignment pass: compact tile, one-line subtitle, everything on one left edge */
+.idea .prod {
+  padding: 12px;
+  gap: 14px;
+  align-items: center;
+}
+.idea .ph.ph-photo {
+  width: 64px;
+  align-self: center;
+}
+.idea .prod > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+.idea .prod b { margin-top: 0; }
+.idea .prod small {
+  margin-top: 0;
+  font-size: 10.5px;
+  white-space: nowrap;
+}
+.prod-chips { margin: 0; }
