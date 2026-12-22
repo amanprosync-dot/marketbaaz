@@ -113,15 +113,25 @@
   // floating labels for a few key storefronts: name -> [dx, dy] from the pin tip
   var LABELS = {
     'United States': [0, 17], 'Brazil': [0, 17], 'India': [0, 22], 'Japan': [0, 17],
-    'Australia': [0, 17], 'South Africa': [0, 17], 'Canada': [0, 17], 'Singapore': [0, 17]
+    'Australia': [0, 17], 'South Africa': [0, 17], 'Canada': [0, 17], 'Singapore': [0, 17],
+    // crowded Europe: country name, fanned out with a thin leader line (3rd value = 'name')
+    'United Kingdom': [-82, -30, 1], 'Germany': [-10, -64, 1], 'Sweden': [46, -18, 1],
+    'Spain': [-64, 22, 1], 'Turkey': [48, -6, 1],
+    'Egypt': [-34, 36, 1], 'UAE': [-26, 44, 1, 'UAE (Dubai)']
   };
   function label(o, pin, alpha) {
     var off = LABELS[pin[0]];
     if (!off || cw < 700 || alpha <= 0) return;
-    var text = 'amazon' + (pin[1].charAt(0) === '.' ? pin[1] : '.com');
+    var byName = off[2] === 1;
+    var text = off[3] || pin[0];
     ctx.font = '600 11px system-ui, sans-serif';
     var w = ctx.measureText(text).width + 18, h = 20, x = o.x + off[0] - w / 2, y = o.y + off[1] - h / 2;
     y += reduce ? 0 : Math.sin(performance.now() / 900 + o.i) * 1.5;      // gentle float
+    if (byName) {                                                          // leader line from the pin head
+      ctx.globalAlpha = alpha * 0.6;
+      ctx.strokeStyle = 'rgba(190,175,255,.7)'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(o.x, o.hy != null ? o.hy : o.y); ctx.lineTo(x + w / 2, y + h / 2); ctx.stroke();
+    }
     var hubLabel = pin[0] === 'India';
     ctx.globalAlpha = alpha;
     ctx.beginPath();

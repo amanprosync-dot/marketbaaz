@@ -3699,3 +3699,25 @@ body::after{ content:""; position:fixed; inset:0; z-index:-1; pointer-events:non
     margin-right: auto;
   }
 }
+
+/* "Proudly made in India" badge */
+.mii {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 2px;
+  padding: 6px 14px 6px 8px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #e9e6ff;
+  background: linear-gradient(90deg, rgba(255,153,51,.14), rgba(255,255,255,.07) 50%, rgba(19,136,8,.16));
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+.mii .in-flag { width: 20px; height: 20px; flex: none; }
+.center .mii { margin-top: 18px; }
+.mii-foot { margin: 0; font-size: 12px; padding: 4px 12px 4px 6px; }
+.mii-foot .in-flag { width: 16px; height: 16px; }
+.mii-top { margin: 0 0 12px; }
+.mii-top .mii { margin: 0; }
