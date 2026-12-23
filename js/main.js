@@ -41,15 +41,6 @@
   /* ---------------------------------------------------------------
      DATA — Before/After, Demo tabs, Decoder reports, Kit, Audience, FAQ
      --------------------------------------------------------------- */
-  var BA = [
-    ['Manual product research','Centralised product intelligence'],
-    ['Multiple spreadsheets','Estimated sales and revenue insights'],
-    ['Unclear demand estimates','Estimates with a confidence level'],
-    ['Limited competitor understanding','Competitor and keyword analysis'],
-    ['Scattered research tools','Product opportunity scoring in one place'],
-    ['Unstructured launch planning','AI brand creation + a structured 90-day plan']
-  ];
-
   /* VIDEO / GIF for a demo tab: add a "media" line to that tab below. Examples:
        media:'videos/product.mp4'                  silent clip that autoplays and loops (like a GIF)
        media:'videos/product.gif'                  GIF
@@ -222,24 +213,6 @@
     window.addEventListener('resize', function(){ if(window.innerWidth > 980) close(); });
   }
 
-  /* Before / After rows + mobile toggle */
-  function initBA(){
-    var rows = $('#baRows'), wrap = $('#ba');
-    var x = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg>';
-    var ok = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>';
-    rows.innerHTML = BA.map(function(r){
-      return '<div class="ba-row"><div class="ba-cell w">' + x + '<span><span class="sr-only">Without MarketBaaz: </span>' + esc(r[0]) + '</span></div>' +
-        '<div class="ba-mid" aria-hidden="true"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>' +
-        '<div class="ba-cell m">' + ok + '<span><span class="sr-only">With MarketBaaz: </span>' + esc(r[1]) + '</span></div></div>';
-    }).join('');
-    wrap.querySelectorAll('.ba-toggle button').forEach(function(b){
-      b.addEventListener('click', function(){
-        wrap.dataset.view = b.dataset.view;
-        wrap.querySelectorAll('.ba-toggle button').forEach(function(o){ o.setAttribute('aria-selected', String(o === b)); });
-      });
-    });
-  }
-
   /* Demo tabs */
   /* Video, GIF or YouTube/Vimeo player for a tab that has "media" set */
   function mediaHTML(d){
@@ -393,10 +366,23 @@
     list.querySelectorAll('.qa button').forEach(function(b){
       b.addEventListener('click', function(){
         var qa = b.closest('.qa'), open = !qa.classList.contains('open');
+        list.querySelectorAll('.qa.open').forEach(function(o){
+          if(o !== qa){ o.classList.remove('open'); o.querySelector('button').setAttribute('aria-expanded','false'); }
+        });
         qa.classList.toggle('open', open); b.setAttribute('aria-expanded', String(open));
         if(open) track('mb_faq_open', { question:b.textContent.trim().slice(0,80) });
       });
     });
+  }
+
+  /* Founder photo carousel: next photo every 2 seconds */
+  function initFounder(){
+    var slides = document.querySelectorAll('#fCarousel .f-slide');
+    if(slides.length < 2) return;
+    var i = 0;
+    setInterval(function(){
+      slides[i].classList.remove('on'); i = (i + 1) % slides.length; slides[i].classList.add('on');
+    }, 2000);
   }
 
   /* Testimonial carousel dots (mobile) */
@@ -483,7 +469,7 @@
   /* ---------------------------------------------------------------
      INIT
      --------------------------------------------------------------- */
-  initNav(); initBA(); initDemo(); initReports(); initKit(); initAudience(); initPricing(); initFAQ(); initTestimonials(); initDayGrid();
+  initNav(); initFounder(); initDemo(); initReports(); initKit(); initAudience(); initPricing(); initFAQ(); initTestimonials(); initDayGrid();
   decorateAll(); bindImgFallback(); initObservers(); initConsent();
   var yr = $('#yr'); if(yr) yr.textContent = new Date().getFullYear();
   track('mb_page_view', { page_type:'paid_landing' });

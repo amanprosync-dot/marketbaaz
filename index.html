@@ -686,36 +686,121 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       </section>
 
       <!-- =====================================================================
-     05 — BEFORE / AFTER
+     13 — TOOL COMPARISON (manual vs MarketBaaz workflow)
+     Competitor price comparisons intentionally omitted: they must be
+     verified against each competitor's current official pricing first.
      ===================================================================== -->
-      <section class="section" style="padding-top: 0" aria-labelledby="ba-h">
+      <section class="section" style="padding-top: 0" aria-labelledby="cmp-h">
         <div class="wrap">
           <div class="center">
-            <span class="eyebrow reveal">Before &amp; after</span>
-            <h2 class="h2 reveal" id="ba-h" data-d="1">
-              Same goal. A very different workflow.
+            <span class="eyebrow reveal">Comparison</span>
+            <h2 class="h2 reveal" id="cmp-h" data-d="1">
+              Research, Analyse and Build —
+              <span class="grad-text"
+                >Without Switching Between Multiple Tools.</span
+              >
             </h2>
           </div>
-          <div class="ba reveal" id="ba" data-view="with">
+          <div class="cmp-wrap reveal">
+            <p class="scroll-hint">Swipe sideways to see the full table →</p>
             <div
-              class="ba-toggle"
-              role="tablist"
-              aria-label="Compare workflows"
+              class="cmp-scroll"
+              tabindex="0"
+              role="region"
+              aria-label="Manual research vs MarketBaaz comparison table"
             >
-              <button role="tab" aria-selected="false" data-view="without">
-                Without MarketBaaz
-              </button>
-              <button role="tab" aria-selected="true" data-view="with">
-                With MarketBaaz
-              </button>
+              <table class="cmp">
+                <thead>
+                  <tr>
+                    <th scope="col">Task</th>
+                    <th scope="col">Manual research</th>
+                    <th scope="col" class="mb">With MarketBaaz</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Finding products</th>
+                    <td class="man">
+                      Scroll Amazon, open listings one by one, note ranks by
+                      hand
+                    </td>
+                    <td class="mb">
+                      Estimated sales, revenue, rank and seller under every
+                      result, with Top Picks
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Estimating demand</th>
+                    <td class="man">
+                      Guess from reviews and "bought in past month" badges
+                    </td>
+                    <td class="mb">
+                      Category sales model with a confidence level on every
+                      figure
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Keyword research</th>
+                    <td class="man">
+                      Autocomplete guesses or a separate keyword tool
+                    </td>
+                    <td class="mb">
+                      Volumes, trends and difficulty in the same tab
+                      <span class="tag pro">Pro</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Competitor view</th>
+                    <td class="man">Visit storefronts and listings manually</td>
+                    <td class="mb">
+                      Brand, seller and category insights
+                      <span class="tag pro">Pro</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Single-product deep dive</th>
+                    <td class="man">
+                      Build your own fee, risk and listing checklist
+                    </td>
+                    <td class="mb">
+                      Sales Decoder: ten graded reports from one ASIN
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Sourcing</th>
+                    <td class="man">
+                      Search directories and message suppliers cold
+                    </td>
+                    <td class="mb">
+                      Supplier finding, contacts, shortlists and outreach
+                      scripts <span class="tag pro">Pro</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Brand assets</th>
+                    <td class="man">
+                      Brief a designer, a copywriter and an ads consultant
+                      separately
+                    </td>
+                    <td class="mb">
+                      Brand Machine: name, logo, story, listing copy, PPC
+                      starter plan
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Launch plan</th>
+                    <td class="man">Assemble your own checklist</td>
+                    <td class="mb">
+                      90-day daily plan with tasks, habits and a diary
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
-            <div class="ba-head" aria-hidden="true">
-              <div class="w">Without MarketBaaz</div>
-              <div></div>
-              <div class="m">With MarketBaaz</div>
-            </div>
-            <!-- rows built from a shared list so both sides always match -->
-            <div id="baRows"></div>
+            <p class="cmp-note">
+              MarketBaaz speeds up research and preparation; it doesn't replace
+              your judgement. All sales and revenue figures are estimates.
+            </p>
           </div>
         </div>
       </section>
@@ -1325,52 +1410,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                 <img
                   loading="lazy"
                   decoding="async"
-                  src="images/extension-card.webp"
-                  alt="Real screenshot: MarketBaaz card under an Amazon result with price, opportunity score, sales, revenue, brand and seller"
-                  width="800"
-                  height="600"
+                  src="images/extension-card1.png"
+                  alt="Real screenshot: MarketBaaz Quick Intel card under an Amazon result with ASIN, price, opportunity score, rating and reviews"
+                  width="632"
+                  height="304"
                 />
                 <span>Under every result · real screenshot</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="markets reveal">
-            <h3>
-              Works on all 24 Amazon marketplaces
-              <small
-                >English pages are read most reliably; other languages are
-                best-effort.</small
-              >
-            </h3>
-            <div class="region">
-              <b>North America</b>
-              <div class="chips">
-                <span>United States</span><span>Canada</span><span>Mexico</span
-                ><span>Brazil</span>
-              </div>
-            </div>
-            <div class="region">
-              <b>Europe</b>
-              <div class="chips">
-                <span>UK</span><span>Germany</span><span>France</span
-                ><span>Italy</span><span>Spain</span><span>Netherlands</span
-                ><span>Sweden</span><span>Poland</span><span>Belgium</span
-                ><span>Ireland</span><span>Austria</span><span>Turkey</span>
-              </div>
-            </div>
-            <div class="region">
-              <b>Middle East &amp; Africa</b>
-              <div class="chips">
-                <span>UAE</span><span>Saudi Arabia</span><span>Egypt</span
-                ><span>South Africa</span>
-              </div>
-            </div>
-            <div class="region">
-              <b>Asia-Pacific</b>
-              <div class="chips">
-                <span>India</span><span>Japan</span><span>Singapore</span
-                ><span>Australia</span>
               </div>
             </div>
           </div>
@@ -1656,126 +1701,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       </section>
 
       <!-- =====================================================================
-     13 — TOOL COMPARISON (manual vs MarketBaaz workflow)
-     Competitor price comparisons intentionally omitted: they must be
-     verified against each competitor's current official pricing first.
-     ===================================================================== -->
-      <section class="section" style="padding-top: 0" aria-labelledby="cmp-h">
-        <div class="wrap">
-          <div class="center">
-            <span class="eyebrow reveal">Comparison</span>
-            <h2 class="h2 reveal" id="cmp-h" data-d="1">
-              Research, Analyse and Build —
-              <span class="grad-text"
-                >Without Switching Between Multiple Tools.</span
-              >
-            </h2>
-          </div>
-          <div class="cmp-wrap reveal">
-            <p class="scroll-hint">Swipe sideways to see the full table →</p>
-            <div
-              class="cmp-scroll"
-              tabindex="0"
-              role="region"
-              aria-label="Manual research vs MarketBaaz comparison table"
-            >
-              <table class="cmp">
-                <thead>
-                  <tr>
-                    <th scope="col">Task</th>
-                    <th scope="col">Manual research</th>
-                    <th scope="col" class="mb">With MarketBaaz</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <th scope="row">Finding products</th>
-                    <td class="man">
-                      Scroll Amazon, open listings one by one, note ranks by
-                      hand
-                    </td>
-                    <td class="mb">
-                      Estimated sales, revenue, rank and seller under every
-                      result, with Top Picks
-                    </td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Estimating demand</th>
-                    <td class="man">
-                      Guess from reviews and "bought in past month" badges
-                    </td>
-                    <td class="mb">
-                      Category sales model with a confidence level on every
-                      figure
-                    </td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Keyword research</th>
-                    <td class="man">
-                      Autocomplete guesses or a separate keyword tool
-                    </td>
-                    <td class="mb">
-                      Volumes, trends and difficulty in the same tab
-                      <span class="tag pro">Pro</span>
-                    </td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Competitor view</th>
-                    <td class="man">Visit storefronts and listings manually</td>
-                    <td class="mb">
-                      Brand, seller and category insights
-                      <span class="tag pro">Pro</span>
-                    </td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Single-product deep dive</th>
-                    <td class="man">
-                      Build your own fee, risk and listing checklist
-                    </td>
-                    <td class="mb">
-                      Sales Decoder: ten graded reports from one ASIN
-                    </td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Sourcing</th>
-                    <td class="man">
-                      Search directories and message suppliers cold
-                    </td>
-                    <td class="mb">
-                      Supplier finding, contacts, shortlists and outreach
-                      scripts <span class="tag pro">Pro</span>
-                    </td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Brand assets</th>
-                    <td class="man">
-                      Brief a designer, a copywriter and an ads consultant
-                      separately
-                    </td>
-                    <td class="mb">
-                      Brand Machine: name, logo, story, listing copy, PPC
-                      starter plan
-                    </td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Launch plan</th>
-                    <td class="man">Assemble your own checklist</td>
-                    <td class="mb">
-                      90-day daily plan with tasks, habits and a diary
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <p class="cmp-note">
-              MarketBaaz speeds up research and preparation; it doesn't replace
-              your judgement. All sales and revenue figures are estimates.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- =====================================================================
      14 — PRICING (from marketbaaz.com/pricing)
      ===================================================================== -->
       <section class="section pricing" id="pricing" aria-labelledby="price-h">
@@ -1970,14 +1895,18 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <div class="wrap">
           <div class="founder reveal">
             <div class="f-photo">
-              <img
-                loading="lazy"
-                decoding="async"
-                src="images/amar-bedi.jpg"
-                alt="Amar Bedi, founder of MarketBaaz and Prosync Infotech"
-                width="480"
-                height="600"
-              />
+              <div class="f-carousel" id="fCarousel">
+                <div class="f-slide on" style="--bg:url(images/founder/01.webp)"><img src="images/founder/01.webp" width="750" height="1000" alt="Amar Bedi, founder of MarketBaaz and Prosync Infotech" loading="eager" decoding="async" /></div>
+                <div class="f-slide" style="--bg:url(images/founder/02.webp)"><img src="images/founder/02.webp" width="1000" height="750" alt="Amar Bedi, founder of MarketBaaz and Prosync Infotech" loading="lazy" decoding="async" /></div>
+                <div class="f-slide" style="--bg:url(images/founder/03.webp)"><img src="images/founder/03.webp" width="750" height="1000" alt="Amar Bedi, founder of MarketBaaz and Prosync Infotech" loading="lazy" decoding="async" /></div>
+                <div class="f-slide" style="--bg:url(images/founder/04.webp)"><img src="images/founder/04.webp" width="1000" height="750" alt="Amar Bedi, founder of MarketBaaz and Prosync Infotech" loading="lazy" decoding="async" /></div>
+                <div class="f-slide" style="--bg:url(images/founder/05.webp)"><img src="images/founder/05.webp" width="1000" height="667" alt="Amar Bedi, founder of MarketBaaz and Prosync Infotech" loading="lazy" decoding="async" /></div>
+                <div class="f-slide" style="--bg:url(images/founder/06.webp)"><img src="images/founder/06.webp" width="347" height="551" alt="Amar Bedi, founder of MarketBaaz and Prosync Infotech" loading="lazy" decoding="async" /></div>
+                <div class="f-slide" style="--bg:url(images/founder/07.webp)"><img src="images/founder/07.webp" width="1000" height="564" alt="Amar Bedi, founder of MarketBaaz and Prosync Infotech" loading="lazy" decoding="async" /></div>
+                <div class="f-slide" style="--bg:url(images/founder/08.webp)"><img src="images/founder/08.webp" width="1000" height="667" alt="Amar Bedi, founder of MarketBaaz and Prosync Infotech" loading="lazy" decoding="async" /></div>
+                <div class="f-slide" style="--bg:url(images/founder/09.webp)"><img src="images/founder/09.webp" width="1000" height="667" alt="Amar Bedi, founder of MarketBaaz and Prosync Infotech" loading="lazy" decoding="async" /></div>
+                <div class="f-slide" style="--bg:url(images/founder/10.webp)"><img src="images/founder/10.webp" width="667" height="1000" alt="Amar Bedi, founder of MarketBaaz and Prosync Infotech" loading="lazy" decoding="async" /></div>
+              </div>
               <div class="lbl">
                 <b>Amar Bedi</b
                 ><small>Founder, Prosync Infotech &amp; MarketBaaz</small>
