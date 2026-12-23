@@ -57,46 +57,14 @@
        media:'https://youtu.be/VIDEO_ID'           YouTube (a Vimeo link works too)
      A tab with no "media" line keeps showing its screenshot. */
   var DEMO = [
-    { key:'product', label:'Product Research', plan:['all','All plans'],
-      title:'Spot demand on the page you\'re already on',
-      exp:'Search Amazon as usual. MarketBaaz summarises the whole results page — totals, averages, filters and Top Picks — and shows estimated monthly sales, revenue, rank and seller for each product. Export your shortlist to CSV.',
-      benefit:'Shortlist products on evidence instead of gut feel.',
-      img:'/marketing/extension-summary.webp', cap:'Page summary, above the results', cta:'Start Your Product Research' },
-    { key:'keyword', label:'Keyword Research', plan:['pro','From Pro'],
-      title:'Find the words buyers actually search',
-      exp:'See search volumes, trends and ranking difficulty without leaving the tab. It opens on the keyword of your current search, so research flows from what you\'re looking at.',
-      benefit:'Target terms with real search demand and realistic difficulty.',
-      img:'/marketing/extension-keywords.webp', cap:'Keyword research', cta:'Explore Keyword Research' },
-    { key:'decoder', label:'Sales Decoder', plan:['all','All plans'],
-      title:'One ASIN in, ten graded reports out',
-      exp:'Paste any ASIN for a score out of 100 and reports on profit after fees, listing quality, keywords, reviews, competitor gaps, ad safety, FBA vs FBM, inventory risk, private-label fit and an action plan.',
-      benefit:'Pressure-test a product before you spend on inventory.',
-      img:'/marketing/app-decoder.webp', cap:'Sales Decoder report (example product)', cta:'Decode Your First ASIN' },
-    { key:'brands', label:'Brand Insights', plan:['pro','From Pro'],
-      title:'See which brands own the category',
-      exp:'Browse brands with their category, estimated revenue, units, price and rating — and see how concentrated a niche really is before you enter it.',
-      benefit:'Know whether a niche is open or dominated by a few names.',
-      img:'/marketing/app-brands.webp', cap:'Brand database', cta:'Explore Brand Insights' },
-    { key:'sellers', label:'Seller Insights', plan:['pro','From Pro'], mock:'sellers',
-      title:'Understand who is selling — and how',
-      exp:'Look at the sellers behind a product or niche: how they fulfil, how many products they carry and how they compete on price.',
-      benefit:'Judge whether you can realistically compete on a listing.',
-      cta:'Explore Seller Insights' },
-    { key:'category', label:'Category Insights', plan:['pro','From Pro'], mock:'category',
-      title:'Read the whole category, not one listing',
-      exp:'Category-level view of estimated demand, price bands and competition, so you can compare niches side by side.',
-      benefit:'Choose a category on market structure, not on one hit product.',
-      cta:'Explore Category Insights' },
-    { key:'machine', label:'Brand Machine', plan:['all','All plans'],
-      title:'Turn a product into a launch-ready brand',
-      exp:'Generate a brand name, story, positioning and logo, then listing copy, pricing and a PPC starter plan — bundled with the rest of the kit in one ZIP. Landing page and supplier outreach are included from Pro.',
-      benefit:'Skip weeks of briefing designers and copywriters for a first draft.',
-      img:'/marketing/app-kit.webp', cap:'Brand Machine', cta:'Build Your Brand Kit' },
-    { key:'chrome', label:'Chrome Extension', plan:['all','Free to install'],
-      title:'Product intelligence under every Amazon result',
-      exp:'Monthly sales, revenue, rank, seller, fulfilment and an opportunity score appear right under each result. Free to install — a MarketBaaz account unlocks the figures.',
-      benefit:'Research without switching tabs or copying data by hand.',
-      img:'/marketing/extension-card.webp', cap:'Under every result', cta:'Add to Chrome', chrome:true }
+    { key:'product', label:'Product Research', media:'https://youtu.be/H6pxqFYJTAk', img:'/marketing/extension-summary.webp', cap:'Page summary, above the results' },
+    { key:'keyword', label:'Keyword Research', media:'https://youtu.be/JpPpA3lrwNk', img:'/marketing/extension-keywords.webp', cap:'Keyword research' },
+    { key:'decoder', label:'Sales Decoder', media:'https://youtu.be/zWdUOfDyI9g', img:'/marketing/app-decoder.webp', cap:'Sales Decoder report (example product)' },
+    { key:'brands', label:'Brand Insights', media:'https://youtu.be/9osx18dRtwU', img:'/marketing/app-brands.webp', cap:'Brand database' },
+    { key:'sellers', label:'Seller Insights', media:'https://youtu.be/Kg4jxLcfHlo', cap:'Seller Insights' },
+    { key:'category', label:'Category Insights', media:'https://youtu.be/pO2KL2umDiM', cap:'Category Insights' },
+    { key:'machine', label:'Brand Machine', media:'https://youtu.be/FfJINsHbkHo', img:'/marketing/app-kit.webp', cap:'Brand Machine' },
+    { key:'chrome', label:'Chrome Extension', img:'/marketing/extension-card.webp', cap:'Under every result' }
   ];
 
   var REPORTS = [
@@ -273,58 +241,58 @@
   }
 
   /* Demo tabs */
-  function mockHTML(kind){
-    if(kind === 'sellers'){
-      var rows = [['Seller A','FBA','142','₹1,249',82],['Seller B','FBM','38','₹1,099',54],['Seller C','FBA','610','₹1,399',91],['Seller D','FBA','21','₹999',36]];
-      return '<div class="mock"><div class="mock-h"><b>Sellers in this niche</b><span class="tag illus">Illustrative demonstration · not live data</span></div>' +
-        '<table><thead><tr><th>Seller</th><th>Fulfilment</th><th>Products</th><th>Avg price</th><th>Share</th></tr></thead><tbody>' +
-        rows.map(function(r){ return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + r[3] + '</td><td><div class="meter"><i style="width:' + r[4] + '%"></i></div></td></tr>'; }).join('') +
-        '</tbody></table></div>';
-    }
-    var c = [['Est. category units','48.2K'],['Median price','₹1,180'],['Top-10 brand share','46%'],['Avg reviews','1.3K'],['FBA share','71%'],['New listings (90d)','214']];
-    var h = [30,42,38,55,61,58,72,68,80,77,88,84];
-    return '<div class="mock"><div class="mock-h"><b>Category snapshot · Kitchen › Bottles</b><span class="tag illus">Illustrative demonstration · not live data</span></div>' +
-      '<div class="cat-grid">' + c.map(function(x){ return '<div class="cat"><div class="k">' + x[0] + '</div><div class="v">' + x[1] + '</div></div>'; }).join('') +
-      '</div><div class="cat" style="margin-top:10px"><div class="k">Est. monthly demand trend</div><div class="bars">' +
-      h.map(function(v,i){ return '<i style="height:' + v + '%;animation-delay:' + (i*0.05) + 's"></i>'; }).join('') + '</div></div></div>';
-  }
   /* Video, GIF or YouTube/Vimeo player for a tab that has "media" set */
   function mediaHTML(d){
     var src = d.media, label = esc(d.cap || d.title);
     var yt = src.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/);
     var vm = src.match(/vimeo\.com\/(?:video\/)?(\d+)/);
     if(yt || vm){
-      var url = yt ? 'https://www.youtube-nocookie.com/embed/' + yt[1] + '?rel=0' : 'https://player.vimeo.com/video/' + vm[1];
-      return '<iframe class="demo-embed" src="' + url + '" title="' + label + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+      var url = yt
+        ? 'https://www.youtube-nocookie.com/embed/' + yt[1] + '?autoplay=1&mute=1&loop=1&playlist=' + yt[1] + '&controls=0&disablekb=1&fs=0&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1&enablejsapi=1' + (/^https?:/.test(location.protocol) ? '&origin=' + encodeURIComponent(location.origin) : '')
+        : 'https://player.vimeo.com/video/' + vm[1] + '?background=1&autoplay=1&loop=1&muted=1';
+      return '<div class="demo-embed-wrap"><iframe class="demo-embed demo-embed-bg" src="' + url + '" title="' + label + '" allow="autoplay; encrypted-media" tabindex="-1" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>';
     }
     if(/\.(mp4|webm)(\?.*)?$/i.test(src)){
       var play = d.vsl ? 'controls preload="metadata"' : reduceMotion ? 'controls muted loop preload="metadata"' : 'autoplay muted loop';
       var poster = d.img ? ' poster="' + IMG(d.img, 1920) + '"' : '';
-      return '<video class="demo-video" src="' + esc(src) + '" ' + play + ' playsinline' + poster + ' aria-label="' + label + '"></video>';
+      return '<video class="demo-video" src="' + esc(src) + '" ' + play + ' playsinline disablepictureinpicture' + poster + ' aria-label="' + label + '"></video>';
     }
     return '<img class="shot" src="' + esc(src) + '" alt="' + label + '" decoding="async">';
+  }
+  /* YouTube clips act like a silent GIF: if one ever pauses, ends or is not playing yet, it is started again */
+  var ytApi = null;
+  function whenYT(cb){
+    if(window.YT && YT.Player) return cb();
+    if(!ytApi){
+      ytApi = [];
+      var prev = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = function(){ if(prev) prev(); ytApi.splice(0).forEach(function(f){ f(); }); };
+      var sc = document.createElement('script'); sc.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(sc);
+    }
+    ytApi.push(cb);
+  }
+  function keepPlaying(root){
+    root.querySelectorAll('iframe.demo-embed-bg[src*="youtube"]').forEach(function(f){
+      whenYT(function(){
+        new YT.Player(f, { events: {
+          onReady: function(e){ e.target.mute(); e.target.playVideo(); },
+          onStateChange: function(e){ if(e.data === 2 || e.data === 0 || e.data === 5 || e.data === -1) e.target.playVideo(); }
+        } });
+      });
+    });
   }
   function renderDemo(i, focus){
     var d = DEMO[i], panel = $('#demoPanel');
     $('#demoTabs').querySelectorAll('.tab').forEach(function(t, j){ t.setAttribute('aria-selected', String(j === i)); t.tabIndex = j === i ? 0 : -1; });
     panel.setAttribute('aria-labelledby', 'tab-' + d.key);
-    var bar = '<div class="browser"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span class="url">MarketBaaz · ' + esc(d.label) + '</span></div>';
+    var lay = panel.closest('.demo-layout'); if(lay) lay.setAttribute('data-tab', d.key);
     var media = d.media
-      ? bar + mediaHTML(d) + (d.cap ? '<div class="shot-cap"><span>' + esc(d.cap) + '</span></div>' : '') + '</div>'
-      : d.mock
-      ? '<div class="browser"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span class="url">MarketBaaz · ' + esc(d.label) + '</span></div>' + mockHTML(d.mock) + '</div>'
+      ? '<div class="browser browser-bare">' + mediaHTML(d) + '</div>'
       : '<div class="browser"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span class="url">MarketBaaz · ' + esc(d.label) + '</span></div>' +
         '<img class="shot" src="' + IMG(d.img, 1920) + '" alt="Real screenshot: ' + esc(d.cap) + '" width="1600" height="1000" decoding="async">' +
         '<div class="shot-cap"><span>' + esc(d.cap) + '</span><span class="tag real">Real screenshot</span></div></div>';
-    var cta = d.chrome
-      ? '<a class="btn btn-primary" href="https://chromewebstore.google.com/detail/abknealimmklhcpbjifhpnpafakeeede" target="_blank" rel="noopener" data-chrome="demo_tab">' + esc(d.cta) + ' ' + arrow + '</a>'
-      : '<a class="btn btn-primary" href="' + SIGNUP + '" data-out data-cta="demo_' + d.key + '">' + esc(d.cta) + ' ' + arrow + '</a>';
-    panel.innerHTML =
-      '<div class="demo-copy demo-fade"><div class="meta"><span class="tag ' + d.plan[0] + '">' + esc(d.plan[1]) + '</span>' + (d.mock && !d.media ? '<span class="tag illus">Illustrative</span>' : '<span class="tag real">Real product</span>') + '</div>' +
-      '<h3>' + esc(d.title) + '</h3><p class="exp">' + esc(d.exp) + '</p>' +
-      '<div class="benefit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 15 8.5 22 9.3l-5 4.9 1.2 7L12 17.8 5.8 21.2 7 14.2 2 9.3 9 8.5z"/></svg><div><b>Why it matters</b><span>' + esc(d.benefit) + '</span></div></div>' +
-      cta + '</div><div class="demo-media demo-fade">' + media + '</div>';
-    decorateAll(panel); bindImgFallback(panel);
+    panel.innerHTML = '<div class="demo-media demo-fade">' + media + '</div>';
+    keepPlaying(panel); bindImgFallback(panel);
     if(focus) $('#tab-' + d.key).focus();
   }
   function initDemo(){
@@ -337,8 +305,9 @@
       t.addEventListener('click', function(){ cur = i; renderDemo(i); track('mb_demo_tab', { tab:DEMO[i].key }); t.scrollIntoView({ block:'nearest', inline:'nearest', behavior: reduceMotion ? 'auto' : 'smooth' }); });
     });
     tabs.addEventListener('keydown', function(e){
-      if(e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-      e.preventDefault(); cur = (cur + (e.key === 'ArrowRight' ? 1 : -1) + DEMO.length) % DEMO.length;
+      var nx = e.key === 'ArrowRight' || e.key === 'ArrowDown', pv = e.key === 'ArrowLeft' || e.key === 'ArrowUp';
+      if(!nx && !pv) return;
+      e.preventDefault(); cur = (cur + (nx ? 1 : -1) + DEMO.length) % DEMO.length;
       renderDemo(cur, true); track('mb_demo_tab', { tab:DEMO[cur].key });
     });
     renderDemo(0);
@@ -349,7 +318,7 @@
     var el = $('#reports');
     el.innerHTML = REPORTS.map(function(r, i){
       return '<button type="button" class="rep reveal" aria-expanded="false"><span class="rn">' + String(i + 1).padStart(2,'0') + '</span><h3>' + esc(r[0]) + '</h3>' +
-        '<span class="bar" aria-hidden="true"><i data-w="' + r[2] + '"></i></span><span class="more"><span class="more-in">' + esc(r[1]) + ' <em style="font-style:normal;opacity:.65">(Bar = illustrative grade.)</em></span></span></button>';
+        '<span class="bar" aria-hidden="true"><i data-w="' + r[2] + '"></i></span><span class="more"><span class="more-in">' + esc(r[1]) + '</span></span></button>';
     }).join('');
     el.querySelectorAll('.rep').forEach(function(b){
       b.addEventListener('click', function(){ b.setAttribute('aria-expanded', String(b.getAttribute('aria-expanded') !== 'true')); });
