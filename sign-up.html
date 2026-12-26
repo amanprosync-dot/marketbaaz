@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Create your account &amp; choose a plan | MarketBaaz</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#07060F" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --brand: #2ba3dc;
+        --ink: #f6f4ff;
+        --text: #b8b3d8;
+        --muted: #8e89b0;
+        --line: rgba(255, 255, 255, 0.11);
+        --bg: #07060f;
+        --mint: #34f5a5;
+        --rose: #ff5c7a;
+        --grad: linear-gradient(100deg, #1090c8 0%, #8b5cff 50%, #ff4fa3 100%);
+        --card: linear-gradient(
+          160deg,
+          rgba(255, 255, 255, 0.07),
+          rgba(255, 255, 255, 0.025)
+        );
+        --font:
+          "Space Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, Arial,
+          sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font: 16px/1.55 var(--font);
+        min-height: 100vh;
+        background-image:
+          radial-gradient(
+            60% 40% at 80% -10%,
+            rgba(139, 92, 255, 0.22),
+            transparent
+          ),
+          radial-gradient(
+            50% 40% at 0% 0%,
+            rgba(16, 144, 200, 0.2),
+            transparent
+          );
+      }
+      a {
+        color: var(--brand);
+      }
+      .top {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 20px 18px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+      .top img {
+        height: 28px;
+        display: block;
+      }
+      .top a.back {
+        color: var(--text);
+        text-decoration: none;
+        font-size: 14px;
+      }
+      .top a.back:hover {
+        color: var(--ink);
+      }
+      main {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 8px 18px 56px;
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 24px;
+        align-items: start;
+      }
+      @media (max-width: 860px) {
+        main {
+          grid-template-columns: 1fr;
+        }
+      }
+      h1 {
+        color: var(--ink);
+        font-size: clamp(26px, 4vw, 36px);
+        line-height: 1.15;
+        margin: 0 0 6px;
+      }
+      .sub {
+        margin: 0 0 22px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        padding: 22px;
+        box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.7);
+      }
+      .card + .card {
+        margin-top: 18px;
+      }
+      h2 {
+        color: var(--ink);
+        font-size: 17px;
+        margin: 0 0 14px;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      h2 .n {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: var(--grad);
+        color: #fff;
+        font-size: 13px;
+        display: grid;
+        place-items: center;
+      }
+      label {
+        display: block;
+        font-size: 13px;
+        color: var(--ink);
+        margin: 0 0 6px;
+      }
+      input[type="text"],
+      input[type="email"],
+      input[type="tel"] {
+        width: 100%;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        color: var(--ink);
+        font: inherit;
+        padding: 12px 14px;
+      }
+      input:focus-visible,
+      button:focus-visible,
+      a:focus-visible,
+      .opt:focus-within {
+        outline: 3px solid rgba(139, 92, 255, 0.55);
+        outline-offset: 2px;
+      }
+      input.bad {
+        border-color: var(--rose);
+      }
+      .err {
+        color: var(--rose);
+        font-size: 12.5px;
+        min-height: 18px;
+        margin: 4px 0 6px;
+      }
+      .row2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      @media (max-width: 520px) {
+        .row2 {
+          grid-template-columns: 1fr;
+        }
+      }
+      .toggle {
+        display: inline-flex;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 4px;
+        margin-bottom: 14px;
+      }
+      .toggle button {
+        background: none;
+        border: 0;
+        color: var(--text);
+        font: inherit;
+        font-size: 14px;
+        padding: 8px 16px;
+        border-radius: 999px;
+        cursor: pointer;
+      }
+      .toggle button[aria-pressed="true"] {
+        background: var(--grad);
+        color: #fff;
+      }
+      .opts {
+        display: grid;
+        gap: 10px;
+      }
+      .opt {
+        position: relative;
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 14px;
+        cursor: pointer;
+        background: rgba(255, 255, 255, 0.03);
+      }
+      .opt input {
+        accent-color: #8b5cff;
+        width: 18px;
+        height: 18px;
+        margin: 0;
+      }
+      .opt.sel {
+        border-color: #8b5cff;
+        background: rgba(139, 92, 255, 0.12);
+      }
+      .opt .nm {
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .opt .ds {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .opt .pr {
+        margin-left: auto;
+        text-align: right;
+        color: var(--ink);
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .opt .pr small {
+        display: block;
+        font-weight: 400;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .badge {
+        font-size: 11px;
+        background: var(--mint);
+        color: #04210f;
+        border-radius: 999px;
+        padding: 2px 8px;
+        margin-left: 8px;
+        font-weight: 700;
+      }
+      .pay {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 0 0 10px;
+      }
+      .pay span {
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 6px 12px;
+        font-size: 13px;
+        color: var(--ink);
+        background: rgba(255, 255, 255, 0.05);
+      }
+      .note {
+        font-size: 13px;
+        color: var(--muted);
+        margin: 0;
+      }
+      .sum dl {
+        margin: 0;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 8px 12px;
+      }
+      .sum dt {
+        color: var(--text);
+      }
+      .sum dd {
+        margin: 0;
+        color: var(--ink);
+        text-align: right;
+      }
+      .sum .tot {
+        border-top: 1px solid var(--line);
+        padding-top: 12px;
+        margin-top: 6px;
+        font-size: 18px;
+        font-weight: 700;
+      }
+      .sum ul {
+        list-style: none;
+        margin: 14px 0 0;
+        padding: 0;
+        display: grid;
+        gap: 6px;
+        font-size: 14px;
+      }
+      .sum li::before {
+        content: "✓ ";
+        color: var(--mint);
+      }
+      .btn {
+        display: block;
+        width: 100%;
+        text-align: center;
+        border: 0;
+        border-radius: 14px;
+        padding: 15px 18px;
+        font: inherit;
+        font-weight: 700;
+        font-size: 16px;
+        color: #fff;
+        background: var(--grad);
+        cursor: pointer;
+        text-decoration: none;
+        margin-top: 18px;
+      }
+      .btn:hover {
+        filter: brightness(1.1);
+      }
+      .chk {
+        display: flex;
+        gap: 10px;
+        font-size: 13px;
+        margin-top: 14px;
+        align-items: flex-start;
+      }
+      .chk input {
+        margin-top: 3px;
+        accent-color: #8b5cff;
+      }
+      .urlbox {
+        margin-top: 14px;
+        font-size: 12px;
+        color: var(--muted);
+        word-break: break-all;
+      }
+      .skip {
+        position: absolute;
+        left: -999px;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <a href="index.html"
+        ><img
+          src="images/marketbaaz-logo-horizontal-light.png"
+          alt="MarketBaaz"
+      /></a>
+      <a class="back" href="index.html#pricing">← Back to pricing</a>
+    </header>
+
+    <main id="main">
+      <form id="f" novalidate>
+        <h1>Create your account</h1>
+        <p class="sub">
+          Pick your plan, enter your details and continue to secure payment.
+        </p>
+
+        <section class="card" aria-labelledby="h1s">
+          <h2 id="h1s"><span class="n">1</span>Your details</h2>
+          <div class="row2">
+            <div>
+              <label for="name">Full name</label
+              ><input id="name" type="text" autocomplete="name" required />
+              <div class="err" data-for="name"></div>
+            </div>
+            <div>
+              <label for="phone">Mobile number</label
+              ><input
+                id="phone"
+                type="tel"
+                autocomplete="tel"
+                inputmode="tel"
+                placeholder="+91 98765 43210"
+              />
+              <div class="err" data-for="phone"></div>
+            </div>
+          </div>
+          <label for="email">Work email</label>
+          <input id="email" type="email" autocomplete="email" required />
+          <div class="err" data-for="email"></div>
+          <p class="note">
+            Your password is set on the secure MarketBaaz page in the next step
+            — it is never entered or stored here.
+          </p>
+        </section>
+
+        <section class="card" aria-labelledby="h2s">
+          <h2 id="h2s"><span class="n">2</span>Choose plan &amp; billing</h2>
+          <div class="toggle" role="group" aria-label="Billing period">
+            <button type="button" data-bill="half" aria-pressed="true">
+              Every 6 months
+            </button>
+            <button type="button" data-bill="month" aria-pressed="false">
+              Monthly
+            </button>
+          </div>
+          <div
+            class="opts"
+            id="plans"
+            role="radiogroup"
+            aria-label="Plan"
+          ></div>
+        </section>
+
+        <section class="card" aria-labelledby="h3s">
+          <h2 id="h3s"><span class="n">3</span>Payment</h2>
+          <div class="pay" aria-label="Accepted payment options">
+            <span>UPI</span><span>Credit / Debit card</span
+            ><span>Net banking</span><span>Wallets</span>
+          </div>
+          <p class="note">
+            You'll choose your payment option on MarketBaaz's secure checkout.
+            No card or UPI details are collected on this page. Prices include
+            GST. Cancel any time.
+          </p>
+        </section>
+      </form>
+
+      <aside>
+        <div class="card sum" aria-live="polite">
+          <h2>Order summary</h2>
+          <dl>
+            <dt id="sPlan">—</dt>
+            <dd id="sPrice">—</dd>
+            <dt>Billing</dt>
+            <dd id="sBill">—</dd>
+            <dt>Savings</dt>
+            <dd id="sSave">—</dd>
+            <dt class="tot">Due today (incl. GST)</dt>
+            <dd class="tot" id="sTot">—</dd>
+          </dl>
+          <ul id="sInc"></ul>
+          <label class="chk"
+            ><input id="terms" type="checkbox" /><span
+              >I agree to the
+              <a
+                href="https://marketbaaz.com/terms"
+                target="_blank"
+                rel="noopener"
+                >Terms</a
+              >
+              and
+              <a
+                href="https://marketbaaz.com/refund-policy"
+                target="_blank"
+                rel="noopener"
+                >Refund Policy</a
+              >.</span
+            ></label
+          >
+          <div class="err" data-for="terms"></div>
+          <button class="btn" id="go" type="submit" form="f">
+            Continue to secure payment →
+          </button>
+          <div class="urlbox" id="urlbox"></div>
+        </div>
+      </aside>
+    </main>
+
+    <script>
+      (function () {
+        var SIGNUP = "https://marketbaaz.com/sign-up";
+        /* Prices from marketbaaz.com/pricing, INR incl. GST. Each plan+billing maps to one official URL:
+     half-yearly -> ?plan=<id>&interval=months_6 ; monthly -> ?plan=<id> */
+        var PLANS = [
+          {
+            id: "starter",
+            name: "Starter",
+            half: { mo: 849, total: 5094, save: 15 },
+            month: { mo: 999 },
+            inc: [
+              "Sales Decoder",
+              "Product research & sales estimates",
+              "Brand Machine · Easy mode",
+              "Chrome extension",
+              "90-day launch plan",
+            ],
+          },
+          {
+            id: "pro",
+            name: "Pro",
+            tag: "Best value",
+            half: { mo: 2499, total: 14994, save: 17 },
+            month: { mo: 2999 },
+            inc: [
+              "Everything in Starter",
+              "Keyword research",
+              "Launch landing page builder",
+              "Supplier finding & shortlists",
+              "Advanced & Artist modes",
+            ],
+          },
+          {
+            id: "scale",
+            name: "Scale",
+            half: { mo: 4099, total: 24594, save: 18 },
+            month: { mo: 4999 },
+            inc: [
+              "Everything in Pro",
+              "Brand Machine 5× runs",
+              "Unlimited name screening",
+              "Unlimited AI support",
+            ],
+          },
+        ];
+        var inr = function (n) {
+          return n.toLocaleString("en-IN");
+        };
+        var $ = function (s) {
+          return document.querySelector(s);
+        };
+        var q = new URLSearchParams(location.search);
+        var plan = PLANS.some(function (p) {
+          return p.id === q.get("plan");
+        })
+          ? q.get("plan")
+          : "pro";
+        var bill =
+          q.get("interval") === "months_6"
+            ? "half"
+            : q.get("plan")
+              ? "month"
+              : "half";
+        var ATTR = [
+          "utm_source",
+          "utm_medium",
+          "utm_campaign",
+          "utm_content",
+          "utm_term",
+          "gclid",
+          "gbraid",
+          "wbraid",
+          "fbclid",
+        ];
+        var attr = {};
+        try {
+          ATTR.forEach(function (k) {
+            var v = q.get(k);
+            if (v) attr[k] = v;
+          });
+          if (Object.keys(attr).length)
+            sessionStorage.setItem("mb_attr", JSON.stringify(attr));
+          else attr = JSON.parse(sessionStorage.getItem("mb_attr") || "{}");
+        } catch (e) {}
+
+        function url() {
+          var u = new URL(SIGNUP);
+          u.searchParams.set("plan", plan);
+          if (bill === "half") u.searchParams.set("interval", "months_6");
+          Object.keys(attr).forEach(function (k) {
+            u.searchParams.set(k, attr[k]);
+          });
+          return u.toString();
+        }
+        function cur() {
+          return PLANS.filter(function (p) {
+            return p.id === plan;
+          })[0];
+        }
+        function render() {
+          $("#plans").innerHTML = PLANS.map(function (p) {
+            var d = bill === "half" ? p.half : p.month,
+              sel = p.id === plan;
+            return (
+              '<label class="opt' +
+              (sel ? " sel" : "") +
+              '"><input type="radio" name="plan" value="' +
+              p.id +
+              '"' +
+              (sel ? " checked" : "") +
+              " />" +
+              '<span><span class="nm">' +
+              p.name +
+              (p.tag ? '<span class="badge">' + p.tag + "</span>" : "") +
+              '</span><br><span class="ds">' +
+              (bill === "half"
+                ? "Billed ₹" + inr(p.half.total) + " every 6 months"
+                : "Billed monthly") +
+              "</span></span>" +
+              '<span class="pr">₹' +
+              inr(d.mo) +
+              "/mo" +
+              (bill === "half"
+                ? "<small>save " + p.half.save + "%</small>"
+                : "") +
+              "</span></label>"
+            );
+          }).join("");
+          document.querySelectorAll("#plans input").forEach(function (i) {
+            i.addEventListener("change", function () {
+              plan = i.value;
+              render();
+            });
+          });
+          document.querySelectorAll(".toggle button").forEach(function (b) {
+            b.setAttribute("aria-pressed", String(b.dataset.bill === bill));
+          });
+          var p = cur(),
+            h = bill === "half";
+          $("#sPlan").textContent = "MarketBaaz " + p.name;
+          $("#sPrice").textContent =
+            "₹" + inr(h ? p.half.mo : p.month.mo) + "/mo";
+          $("#sBill").textContent = h ? "Every 6 months" : "Monthly";
+          $("#sSave").textContent = h
+            ? p.half.save + "% vs monthly"
+            : "Switch to 6 months to save " + p.half.save + "%";
+          $("#sTot").textContent = "₹" + inr(h ? p.half.total : p.month.mo);
+          $("#sInc").innerHTML = p.inc
+            .map(function (x) {
+              return "<li>" + x + "</li>";
+            })
+            .join("");
+          $("#urlbox").textContent =
+            "Checkout: " +
+            url().replace(/&(utm|gclid|gbraid|wbraid|fbclid)[^&]*/g, "");
+          history.replaceState(
+            null,
+            "",
+            "?plan=" +
+              plan +
+              (h ? "&interval=months_6" : "") +
+              (Object.keys(attr).length
+                ? "&" + new URLSearchParams(attr).toString()
+                : ""),
+          );
+        }
+        document.querySelectorAll(".toggle button").forEach(function (b) {
+          b.addEventListener("click", function () {
+            bill = b.dataset.bill;
+            render();
+          });
+        });
+
+        function fail(id, msg) {
+          var el = document.getElementById(id);
+          if (el) el.classList.add("bad");
+          document.querySelector('[data-for="' + id + '"]').textContent = msg;
+          return false;
+        }
+        function clear() {
+          document.querySelectorAll(".err").forEach(function (e) {
+            e.textContent = "";
+          });
+          document.querySelectorAll(".bad").forEach(function (e) {
+            e.classList.remove("bad");
+          });
+        }
+        $("#f").addEventListener("submit", function (e) {
+          e.preventDefault();
+          clear();
+          var ok = true;
+          if ($("#name").value.trim().length < 2)
+            ok = fail("name", "Please enter your full name.");
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($("#email").value.trim()))
+            ok = fail("email", "Enter a valid email address.");
+          var ph = $("#phone").value.trim();
+          if (ph && !/^\+?[0-9 \-]{8,16}$/.test(ph))
+            ok = fail("phone", "Enter a valid mobile number.");
+          if (!$("#terms").checked) {
+            document.querySelector('[data-for="terms"]').textContent =
+              "Please accept the Terms and Refund Policy.";
+            ok = false;
+          }
+          if (!ok) return;
+          var p = cur(),
+            value = bill === "half" ? p.half.total : p.month.mo;
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({
+            event: "begin_checkout",
+            currency: "INR",
+            value: value,
+            items: [
+              {
+                item_id: "marketbaaz_" + plan + "_" + bill,
+                item_name: "MarketBaaz " + p.name,
+                price: value,
+                quantity: 1,
+              },
+            ],
+          });
+          location.href = url();
+        });
+        render();
+      })();
+    </script>
+  </body>
+</html>
